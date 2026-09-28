@@ -62,8 +62,10 @@ try:
         # A first-time reader has nothing to resume, so the reading desk stays out of the way.
         expect(page.locator('.reading-home')).to_be_hidden()
         assert page.locator('h1').count() == 1
-        # hero → series shelf (+ Bookshelf) → reading desk → approach → research overview → latest notes
-        assert page.locator('.home-hero').evaluate("e => e.nextElementSibling.classList.contains('press-series')")
+        # hero → featured deep dive → series shelf (+ Bookshelf) → reading desk → approach → research overview → latest notes
+        assert page.locator('.home-hero').evaluate("e => e.nextElementSibling.classList.contains('apple-feature')")
+        expect(page.locator('.apple-feature a[href="articles/deep-dive-aapl.html"]')).to_have_count(1)
+        assert page.locator('.apple-feature').evaluate("e => e.nextElementSibling.classList.contains('press-series')")
         expect(page.locator('.press-series .press-book')).to_have_count(8)
         expect(page.locator('.press-series a[href="books.html"]')).to_have_count(1)
         assert page.locator('.press-series').evaluate("e => e.nextElementSibling.id === 'home-reading-slot'")

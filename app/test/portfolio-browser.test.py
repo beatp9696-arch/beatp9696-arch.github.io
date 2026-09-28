@@ -23,6 +23,9 @@ entries=[{'type':'in','date':'2026-09-01','amount':1000,'split':{'savings':20,'i
 def store(page,key): return page.evaluate("async key=>(await import('./app/js/core/storage.js')).load(key)",key)
 def save(page,key,value):
     page.evaluate("async ([k,v])=>{const s=await import('./app/js/core/storage.js');s.save(k,v);await s.flushStorage();}",[key,value])
+def settle(page):
+    # save() queues IndexedDB writes behind a timer; reloading first can drop the latest view state.
+    assert page.evaluate("async()=>(await import('./app/js/core/storage.js')).flushStorage()")
 def fitted(page):
     page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),page.viewport_size
@@ -43,7 +46,7 @@ try:
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':1000});fitted(page)
     save(page,'pf.holdings',holdings);save(page,'money.entries',entries)
-    page.reload();expect(page.locator('.pf-row')).to_have_count(6)
+    settle(page);page.reload();expect(page.locator('.pf-row')).to_have_count(6)
     expect(page.locator('.pf-total')).to_have_text('$1,000.00')
     expect(page.locator('.pc-summary')).to_contain_text('$880.00')
     expect(page.locator('.pc-summary')).to_contain_text('+$120.00')
@@ -62,7 +65,7 @@ try:
     expect(page.locator('.pf-row[data-tk="SNPS"] [data-weight]')).to_have_attribute('data-weight','20')
     expect(page.locator('.pf-total')).to_have_text('$1,000.00')
     page.locator('[data-pc-view="sort"]').select_option('gain')
-    page.reload();expect(page.locator('.pf-row')).to_have_count(2)
+    settle(page);page.reload();expect(page.locator('.pf-row')).to_have_count(2)
     expect(page.locator('[data-pc-view="sort"]')).to_have_value('gain')
     page.locator('[data-pc-reset]').click();page.locator('[data-pc-group="holding"]').click()
     page.locator('.pf-arc[data-pc-holding="MSFT"]').focus();page.keyboard.press('Enter')
@@ -85,7 +88,7 @@ try:
     expect(page.locator('.pf-row[data-tk="MSFT"]')).to_contain_text('Overweight')
     expect(page.locator('.pf-row[data-tk="SNPS"]')).to_contain_text('On target')
     expect(page.locator('.pc-review')).to_contain_text('MSFT exceeds target')
-    page.reload();expect(page.locator('.pf-row[data-tk="MSFT"]')).to_contain_text('Overweight')
+    settle(page);page.reload();expect(page.locator('.pf-row[data-tk="MSFT"]')).to_contain_text('Overweight')
     assert store(page,'pf.holdings')==holdings and store(page,'money.entries')==entries
     # Existing holding editor is now the shared stock detail, retaining original CRUD.
     page.locator('[data-pc-open="SNPS"]').first.click()
@@ -112,12 +115,12 @@ try:
     page.locator('.pf-form input[name="shares"]').fill('4')
     page.get_by_role('button',name='Save changes',exact=True).click()
     expect(page.locator('.pf-total')).to_have_text('$1,100.00')
-    page.reload();expect(page.locator('.pf-total')).to_have_text('$1,100.00')
+    settle(page);page.reload();expect(page.locator('.pf-total')).to_have_text('$1,100.00')
     # No input or confirmation gate is needed to restore the last Portfolio tab.
     page.goto(origin+'/portfolio.html');expect(page.locator('.pc-head h1')).to_be_visible()
     # Incomplete data retains all holdings but suppresses all aggregate weights.
     save(page,'pf.holdings',holdings+[{'id':99,'tk':'UNKNOWN','shares':1,'cost':10,'price':None}])
-    page.reload();expect(page.locator('.pf-row')).to_have_count(7)
+    settle(page);page.reload();expect(page.locator('.pf-row')).to_have_count(7)
     expect(page.locator('.pf-total')).to_have_text('—')
     expect(page.locator('.pf-asof')).to_contain_text('allocation unavailable')
     expect(page.locator('.pf-arc')).to_have_count(0)
@@ -126,7 +129,7 @@ try:
     page.keyboard.press('Escape')
     # Local logo failures expose the symbol fallback.
     page.route('**/assets/brands/MSFT.png',lambda r:r.abort())
-    page.reload();expect(page.locator('.pf-row[data-tk="MSFT"] .pf-logo img')).to_have_count(0)
+    settle(page);page.reload();expect(page.locator('.pf-row[data-tk="MSFT"] .pf-logo img')).to_have_count(0)
     expect(page.locator('.pf-row[data-tk="MSFT"] .pc-monogram')).to_be_visible()
     page.goto(origin+'/portfolio.html')
     expect(page.locator('.pc-head h1')).to_be_visible();fitted(page)

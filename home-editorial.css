@@ -3,7 +3,7 @@
 
 .press-section-side a:hover { color: var(--accent); }
 
-/* A static view of the article's own MacBook scene keeps the entry point light. */
+/* A static view of the article's own iPhone Duo scene keeps the entry point light. */
 .apple-feature { margin: 0 0 56px; }
 .apple-feature-link { display: grid; grid-template-columns: 1fr 1fr; align-items: center; overflow: hidden; border: 1px solid #354639; border-radius: 8px; background: #0b130f; color: #edf4ee; text-decoration: none; }
 .apple-feature-copy { position: relative; z-index: 1; padding: 36px 0 36px 36px; }
