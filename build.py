@@ -70,6 +70,8 @@ HEADER_ONLY_PAGES = set()   # (เคยมี moat-city — ปลดระว�
 CHROME_EXCLUSIONS = {
     # Apple owns its reading layout, dark palette, and interactive scenes.
     "articles/deep-dive-aapl.html": '<body class="article-story"',
+    # Netflix: ธีมหน้าซีรีส์สตรีมมิงทั้งหน้า (หัว/ท้ายของตัวเอง) — link scene CSS เอง ไม่ให้ build ฉีดซ้ำ
+    "articles/deep-dive-nflx.html": '<body class="nx-story"',
     "iphone-duo-lab.html": '<canvas id="stage"',
     "404.html": '<header class="nav">',
     # หน้าแอป (Money / Portfolio / Smart Money): จงใจไม่มี header/footer ของเว็บ
