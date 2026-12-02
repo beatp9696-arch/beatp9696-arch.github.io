@@ -12,7 +12,8 @@ BASE_URL = "https://beatp9696-arch.github.io"
 STATUS = {"ready": "พร้อมอ่าน", "draft": "กำลังเรียบเรียง"}
 # How the second name on a book is credited: byline, facts label and schema.org property.
 CONTRIBUTORS = {"editor": ("Edited by", "ผู้เรียบเรียง", "editor"),
-                "commentary": ("Commentary by", "บทวิเคราะห์ประกอบ", "contributor")}
+                "commentary": ("Commentary by", "บทวิเคราะห์ประกอบ", "contributor"),
+                "translator": ("Thai translation by", "ผู้แปลฉบับภาษาไทย", "translator")}
 # Wording a book may override when the page is a summary rather than a full rendering.
 LABELS = {"readCta": "อ่านฉบับเต็ม", "readingMeta": "บทความฉบับเต็ม",
           "proseAria": "บทความหนังสือฉบับเต็ม", "editionLabel": "ฉบับเรียบเรียงเต็ม"}
@@ -115,7 +116,7 @@ def cover(book, prefix="", lazy=False):
 
 
 def book_schema(book):
-    return {"@type": "Book", "@id": BASE_URL + "/books/" + book["slug"] + ".html#book", "name": book["title"], "author": {"@type": "Person", "name": book["author"]}, contributor(book)[2]: {"@type": "Person", "name": book["editor"]}, "datePublished": str(book["year"]), "bookEdition": book["edition"], "isbn": book["isbn"], "inLanguage": "en", "image": BASE_URL + "/" + book["cover"], "publisher": {"@type": "Organization", "name": book["publisher"]}}
+    return {"@type": "Book", "@id": BASE_URL + "/books/" + book["slug"] + ".html#book", "name": book["title"], "author": {"@type": "Person", "name": book["author"]}, contributor(book)[2]: {"@type": "Person", "name": book["editor"]}, "datePublished": str(book["year"]), "bookEdition": book["edition"], **({"isbn": book["isbn"]} if book.get("isbn") else {}), "inLanguage": book.get("language", "en"), "image": BASE_URL + "/" + book["cover"], "publisher": {"@type": "Organization", "name": book["publisher"]}}
 
 
 def reading_sections(book):
@@ -346,7 +347,7 @@ def detail(b):
       <aside class="bs-toc"><p class="bs-eyebrow">READING GUIDE</p><h2>IN THIS ARTICLE</h2><nav aria-label="สารบัญบทความ">{toc}</nav><span class="bs-small">ประมาณ {b['readingMinutes']} นาที</span></aside>
       <article class="bs-prose" aria-label="{E(L['proseAria'])}">{f'<p class="bs-editor-note">{E(b["proseNote"])}</p>' if b.get('proseNote') else ''}
         {sections}
-        <section class="bs-chapter" id="sources"><p class="bs-eyebrow">บทที่ {len(reading_sections(b)):02d}</p><h2>แหล่งอ้างอิงและข้อมูลหนังสือ</h2><dl class="bs-facts"><dt>ชื่อหนังสือ</dt><dd>{E(b['title'])}</dd><dt>ผู้เขียน</dt><dd>{E(b['author'])}</dd><dt>{E(contributor(b)[1])}</dt><dd>{E(b['editor'])}</dd><dt>ฉบับที่อ้างถึง</dt><dd>{E(b['edition'])} · {b['year']}</dd><dt>สำนักพิมพ์</dt><dd>{E(b['publisher'])}</dd><dt>ISBN</dt><dd>{E(b['isbn'])}</dd><dt>อัปเดตบทความ</dt><dd><time datetime="{b['updatedAt']}">{date}</time></dd></dl><p class="bs-small">{E(b['editionNote'])}</p><ul class="bs-sources">{sources}</ul></section>
+        <section class="bs-chapter" id="sources"><p class="bs-eyebrow">บทที่ {len(reading_sections(b)):02d}</p><h2>แหล่งอ้างอิงและข้อมูลหนังสือ</h2><dl class="bs-facts"><dt>ชื่อหนังสือ</dt><dd>{E(b['title'])}</dd><dt>ผู้เขียน</dt><dd>{E(b['author'])}</dd><dt>{E(contributor(b)[1])}</dt><dd>{E(b['editor'])}</dd><dt>ฉบับที่อ้างถึง</dt><dd>{E(b['edition'])} · {b['year']}</dd><dt>สำนักพิมพ์</dt><dd>{E(b['publisher'])}</dd>{f'<dt>ISBN</dt><dd>{E(b["isbn"])}</dd>' if b.get('isbn') else ''}<dt>อัปเดตบทความ</dt><dd><time datetime="{b['updatedAt']}">{date}</time></dd></dl><p class="bs-small">{E(b['editionNote'])}</p><ul class="bs-sources">{sources}</ul></section>
       </article></div></div></div>'''
     chapters = reading_sections(b)
     for i, (key, _) in enumerate(chapters):

@@ -371,6 +371,120 @@
         "หน้านี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices จำนวน 9 บท เขียนขึ้นใหม่ด้วยสำนวนของเราเอง ไม่ใช่คำแปล ไม่ได้ไล่เรียงตามบททุกบทของต้นฉบับ และไม่ใช่ฉบับทดแทนหนังสือ เนื้อหาแยกให้ชัดระหว่างหลักคิดของ Graham และ Dodd การตีความของผู้เขียนบทความ และการนำกรอบเดิมมาใช้กับธุรกิจยุคที่สินทรัพย์ไม่มีตัวตนเป็นแกน"
       ],
       "contentFile": "data/books/security-analysis.json"
+    },
+    {
+      "slug": "the-snowball",
+      "title": "The Snowball",
+      "titleThai": "ลูกบอลหิมะของวอเร็น บัฟเฟตต์",
+      "searchAliases": [
+        "The Snowball: Warren Buffett and the Business of Life",
+        "Warren Buffett",
+        "วอเร็น บัฟเฟตต์",
+        "บัฟเฟตต์",
+        "Alice Schroeder",
+        "อลิซ ชโรเดอร์",
+        "โคตรคน วอเร็น บัฟเฟตต์",
+        "Berkshire Hathaway",
+        "เบิร์กเชียร์",
+        "Charlie Munger",
+        "inner scorecard",
+        "ชีวประวัติ"
+      ],
+      "author": "Alice Schroeder",
+      "editor": "ศักดิ์สิทธิ์ แสงอรุณ",
+      "editorRole": "translator",
+      "language": "th",
+      "year": 2026,
+      "firstPublished": 2008,
+      "edition": "ฉบับภาษาไทย · The Snowball โคตรคน วอเร็น บัฟเฟตต์",
+      "publisher": "FP Edition",
+      "categories": [
+        "การลงทุน",
+        "การตัดสินใจ",
+        "จิตวิทยา"
+      ],
+      "status": "ready",
+      "featured": false,
+      "cover": "img/books/the-snowball-moatrices.svg",
+      "coverAlt": "ภาพประกอบของ Moatrices สำหรับ The Snowball ฉากก่อนรุ่งสางบนเนินหิมะที่ยาวและลาดเอียงน้อย ลูกบอลหิมะลูกเดียวกันปรากฏห้าช่วงเวลาไล่จากจุดเล็กบนยอดเนินปี 1930 ผ่านปี 1956, 1965 และ 1988 จนเป็นลูกใหญ่ที่เชิงเนินปี 2026 ขนาดโตเร็วขึ้นเรื่อยๆ แบบทบต้น ใต้ภาพเป็นชื่อหนังสือตัวอักษรสีทอง ไม่ใช่ภาพปกของผู้จัดพิมพ์",
+      "coverCaption": "ภาพประกอบสร้างขึ้นเองโดย Moatrices ไม่ใช่ภาพปกของผู้จัดพิมพ์ · ต้นฉบับภาษาอังกฤษตีพิมพ์ครั้งแรกปี 2008 ฉบับที่อ้างอิงคือฉบับภาษาไทยของ FP Edition ปี 2026",
+      "accent": "#2b4a6b",
+      "shortDescription": "บทสรุปและบทวิเคราะห์ภาษาไทย 11 บท อ่านชีวิตของวอเร็น บัฟเฟตต์ (1930–2026) เป็นบันทึกการตัดสินใจ ครอบคลุมสมุดคะแนนด้านใน ธุรกิจวัยเด็ก Graham ห้างหุ้นส่วน Berkshire Munger กับ See's ชื่อเสียงในวิกฤต Salomon ราคาที่ครอบครัวต้องจ่าย และบทเรียนเรื่องการทบต้น",
+      "readingMinutes": 26,
+      "labels": {
+        "readCta": "อ่านบทสรุปและบทวิเคราะห์",
+        "readingMeta": "บทสรุปและบทวิเคราะห์",
+        "proseAria": "บทสรุปและบทวิเคราะห์หนังสือ",
+        "editionLabel": "บทสรุปและบทวิเคราะห์"
+      },
+      "purchaseLinks": [
+        {
+          "store": "FP Edition",
+          "format": "ฉบับภาษาไทย · The Snowball โคตรคน วอเร็น บัฟเฟตต์ (2026)",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Penguin Random House",
+          "format": "ภาษาอังกฤษ · Bantam (ปกแข็ง 2008 / ปกอ่อน 2009)",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Amazon",
+          "format": "ภาษาอังกฤษ · Bantam (ปกแข็ง 2008 / ปกอ่อน 2009)",
+          "url": null,
+          "affiliate": false
+        }
+      ],
+      "purchaseNote": "ฉบับภาษาไทยจาก FP Edition และฉบับภาษาอังกฤษจาก Bantam · ราคาและพื้นที่จัดส่งดูได้จากแต่ละร้าน",
+      "affiliateDisclosure": null,
+      "sourceLinks": [
+        {
+          "title": "Berkshire Hathaway · ประกาศการจากไปของ Warren E. Buffett (1 ธันวาคม 2026)",
+          "url": "https://www.berkshirehathaway.com/dec0126.pdf"
+        },
+        {
+          "title": "Wikipedia · The Snowball: Warren Buffett and the Business of Life",
+          "url": "https://en.wikipedia.org/wiki/The_Snowball:_Warren_Buffett_and_the_Business_of_Life"
+        },
+        {
+          "title": "Berkshire Hathaway · จดหมายถึงผู้ถือหุ้นปี 1989 (ก้นบุหรี่และบริษัทยอดเยี่ยม)",
+          "url": "https://www.berkshirehathaway.com/letters/1989.html"
+        },
+        {
+          "title": "Berkshire Hathaway · จดหมายถึงผู้ถือหุ้นปี 1991 (Salomon)",
+          "url": "https://www.berkshirehathaway.com/letters/1991.html"
+        },
+        {
+          "title": "Berkshire Hathaway · จดหมายถึงผู้ถือหุ้นปี 2014 (ครบรอบ 50 ปี)",
+          "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf"
+        },
+        {
+          "title": "The Intelligent Investor · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/intelligent-investor.html"
+        },
+        {
+          "title": "Security Analysis · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/security-analysis.html"
+        },
+        {
+          "title": "Poor Charlie’s Almanack · ฉบับเรียบเรียงใน Moatrices Bookshelf",
+          "url": "books/poor-charlies-almanack.html"
+        }
+      ],
+      "editionNote": "ข้อมูลบรรณานุกรมอ้างอิงฉบับภาษาไทย The Snowball โคตรคน วอเร็น บัฟเฟตต์ ของ FP Edition ปี 2026 แปลและเรียบเรียงโดยศักดิ์สิทธิ์ แสงอรุณ แบ่งเป็น 6 ภาค 64 บท ต้นฉบับ The Snowball: Warren Buffett and the Business of Life ของ Alice Schroeder ตีพิมพ์ครั้งแรกโดย Bantam Books ในเดือนกันยายน 2008 บทความนี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices เขียนขึ้นใหม่ทั้งหมด ไม่ใช่คำแปล ไม่ได้ยกข้อความจากฉบับแปล และไม่ใช่ฉบับทดแทนหนังสือ เป็นเนื้อหาเพื่อการศึกษาและไม่ใช่คำแนะนำการลงทุน ภาพประกอบปกบนหน้านี้สร้างขึ้นเองโดย Moatrices ไม่ได้ใช้ภาพปกของผู้จัดพิมพ์",
+      "proseNote": "บทความนี้เป็นบทสรุปและบทวิเคราะห์จาก The Snowball ไม่ใช่คำแปลหรือฉบับทดแทนหนังสือ กรุณาอ่านฉบับจริงจากผู้จัดพิมพ์",
+      "fullTitle": "The Snowball: Warren Buffett and the Business of Life",
+      "intro": [
+        "The Snowball ของ Alice Schroeder ตีพิมพ์ครั้งแรกปี 2008 เป็นชีวประวัติที่ Warren Buffett ให้การเข้าถึงมากที่สุดเท่าที่เคยให้นักเขียนคนไหน ตั้งแต่วัยเด็กในโอมาฮา ปีที่เรียนกับ Benjamin Graham ห้างหุ้นส่วน การก่อร่าง Berkshire Hathaway ไปจนถึงชีวิตครอบครัวที่จดหมายถึงผู้ถือหุ้นไม่เคยเล่า บัฟเฟตต์เสียชีวิตเมื่อวันที่ 1 ธันวาคม 2026 ในวัย 96 ปี หนังสือเล่มนี้จึงกลายเป็นบันทึกชีวิตทั้งชีวิตของเขา",
+        "หน้านี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices จำนวน 11 บท เขียนขึ้นใหม่ด้วยสำนวนของเราเอง ไม่ใช่คำแปล ไม่ได้ไล่เรียงตามบททุกบทของต้นฉบับ และไม่ใช่ฉบับทดแทนหนังสือ เนื้อหาอ่านชีวิตของบัฟเฟตต์เป็นบันทึกการตัดสินใจ แยกให้ชัดระหว่างเหตุการณ์ที่หนังสือบันทึก หลักการที่บัฟเฟตต์เขียนไว้เองในจดหมายถึงผู้ถือหุ้น และข้อสังเกตของผู้เขียนบทความ"
+      ],
+      "updatedAt": "2026-12-02",
+      "shareImage": "og-the-snowball.jpg",
+      "coverWidth": 800,
+      "coverHeight": 1200,
+      "contentFile": "data/books/the-snowball.json"
     }
   ]
 }
