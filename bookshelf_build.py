@@ -69,12 +69,17 @@ def load_catalog():
         for chapter in book["chapters"]:
             assert chapter["title"] and chapter["blocks"]
             for block in chapter["blocks"]:
-                assert block["type"] in {"paragraph", "heading", "note", "list", "tendencies", "talks", "scoreboard"}
+                assert block["type"] in {"paragraph", "heading", "note", "list", "tendencies", "talks", "scoreboard", "timeline"}
                 if block["type"] == "talks":
                     links.extend(block["items"])
                 if block["type"] == "scoreboard":
                     assert block["items"] and block["caption"] and block["source"]
                     assert all(1 < item["value"] <= block["scaleMax"] for item in block["items"]), "Scoreboard value outside the scale"
+                if block["type"] == "timeline":
+                    assert block["items"] and block["caption"]
+                    for item in block["items"]:
+                        assert item["year"] and item["title"] and item["text"]
+                        assert not item.get("href") or item["href"].lstrip("#") in chapter_ids, f"Timeline link to a missing chapter: {item.get('href')}"
         for link in links:
             url = link.get("href", link.get("url"))
             if url.startswith("https://"):
@@ -171,6 +176,15 @@ def render_block(block, first_tendency=1):
             for item in block['items'])
         return (f'<figure class="bs-scoreboard"><figcaption><span class="bs-eyebrow">{E(block.get("eyebrow", "SCOREBOARD"))}</span><strong>{E(block["caption"])}</strong><span>{E(block.get("scaleNote", ""))}</span></figcaption>'
                 f'<div class="bs-score-axis" aria-hidden="true">{ticks}</div><ol>{rows}</ol><p class="bs-score-source">{E(block["source"])}</p></figure>')
+    if kind == 'timeline':
+        rows = ''.join(
+            f'<li><span class="bs-time-year">{E(item["year"])}</span><div><h3>'
+            + (f'<a href="{E(item["href"])}">{E(item["title"])}</a>' if item.get("href") else E(item["title"]))
+            + (f'<span lang="en">{E(item["english"])}</span>' if item.get("english") else '')
+            + f'</h3><p>{E(item["text"])}</p></div></li>'
+            for item in block['items'])
+        return (f'<figure class="bs-timeline"><figcaption><span class="bs-eyebrow">{E(block.get("eyebrow", "TIMELINE"))}</span><strong>{E(block["caption"])}</strong></figcaption>'
+                f'<ol>{rows}</ol></figure>')
     raise ValueError(f'Unknown book content block: {kind}')
 
 
@@ -324,8 +338,8 @@ def collection(catalog):
         </section>'''
     cards = []
     for number, b in enumerate(books, 1):
-        search = " ".join([b["title"], b["titleThai"], b["author"], b["editor"], *b.get("searchAliases", []), *b["categories"], *([b["recommendedBy"]["name"]] if b.get("recommendedBy") else [])])
-        recommended = f'<p class="bs-recommended">แนะนำโดย <span lang="en">{E(b["recommendedBy"]["name"])}</span></p>' if b.get("recommendedBy") else ''
+        search = " ".join([b["title"], b["titleThai"], b["author"], b["editor"], *b.get("searchAliases", []), *b["categories"], *([b["recommendedBy"].get("chipName", b["recommendedBy"]["name"])] if b.get("recommendedBy") else [])])
+        recommended = f'<p class="bs-recommended">แนะนำโดย <span lang="en">{E(b["recommendedBy"].get("chipName", b["recommendedBy"]["name"]))}</span></p>' if b.get("recommendedBy") else ''
 
         title = f'<h3 class="bs-book-title" lang="en">{E(b["title"])}</h3>'
         link = f'books/{b["slug"]}.html'

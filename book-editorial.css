@@ -324,3 +324,27 @@
   .bs-score-axis { margin-left: 4px; margin-right: calc(var(--val) + 16px); }
   .bs-score-axis span:nth-child(even) { display: none; }
 }
+
+/* Timeline: when each story in a collection took place, linked to its chapter. */
+.book-detail-page .bs-timeline { margin: 34px 0 38px; padding: 24px 22px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+.book-detail-page .bs-timeline figcaption { display: grid; gap: 4px; margin-bottom: 14px; }
+.book-detail-page .bs-timeline figcaption .bs-eyebrow { margin: 0; }
+.book-detail-page .bs-timeline figcaption strong { color: var(--text); font-size: clamp(18px, 1.25vw, 22px); line-height: 1.6; font-weight: 600; }
+.book-detail-page .bs-timeline ol { list-style: none; margin: 0; padding: 0; }
+.book-detail-page .bs-timeline li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 36px; margin: 0; padding: 0 0 18px; }
+.book-detail-page .bs-timeline li::before { content: ''; position: absolute; left: 74px; top: 10px; bottom: -10px; width: 1px; background: var(--border); }
+.book-detail-page .bs-timeline li:last-child::before { display: none; }
+.book-detail-page .bs-timeline li::after { content: ''; position: absolute; left: 70px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+.bs-time-year { color: var(--accent); font: 500 14px/1.7 'IBM Plex Mono', monospace; text-align: right; }
+.book-detail-page .bs-timeline h3 { margin: 0 0 2px; font-size: 17px; line-height: 1.6; font-weight: 600; }
+.book-detail-page .bs-timeline h3 a { color: var(--text); text-decoration: none; }
+.book-detail-page .bs-timeline h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.book-detail-page .bs-timeline h3 span { display: block; color: var(--muted); font: 400 13px/1.6 Georgia, serif; }
+.book-detail-page .bs-timeline li p { margin: 4px 0 0; color: var(--book-copy); font-size: 15px; line-height: 1.75; }
+@media (max-width: 600px) {
+  .book-detail-page .bs-timeline { padding: 20px 14px 6px; }
+  .book-detail-page .bs-timeline li { grid-template-columns: 44px minmax(0, 1fr); gap: 30px; }
+  .book-detail-page .bs-timeline li::before { left: 59px; }
+  .book-detail-page .bs-timeline li::after { left: 55px; }
+  .bs-time-year { font-size: 13px; }
+}

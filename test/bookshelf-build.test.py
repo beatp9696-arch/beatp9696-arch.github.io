@@ -48,6 +48,18 @@ class BookshelfBuildTests(unittest.TestCase):
         anchors = [part.split('"')[0] for part in page.split('id="tendency-')[1:]]
         self.assertEqual(len(anchors), len(set(anchors)), 'tendency anchors must stay unique across lists')
 
+    def test_timeline_links_and_chip_name(self):
+        catalog = load_catalog()
+        book = next(b for b in catalog['books'] if any(block['type'] == 'timeline' for chapter in b['chapters'] for block in chapter['blocks']))
+        page = detail(book)
+        timeline = next(block for chapter in book['chapters'] for block in chapter['blocks'] if block['type'] == 'timeline')
+        self.assertEqual(page.count('<span class="bs-time-year">'), len(timeline['items']))
+        for item in timeline['items']:
+            self.assertIn(f'id="{item["href"].lstrip("#")}"', page)
+        chip = book['recommendedBy'].get('chipName', book['recommendedBy']['name'])
+        self.assertIn('แนะนำโดย <span lang="en">' + chip.replace('&', '&amp;'), collection(catalog))
+        self.assertIn(book['recommendedBy']['name'], page)
+
 
 if __name__ == '__main__':
     unittest.main()

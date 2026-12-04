@@ -630,6 +630,151 @@
       "coverWidth": 800,
       "coverHeight": 1200,
       "contentFile": "data/books/the-outsiders.json"
+    },
+    {
+      "slug": "business-adventures",
+      "title": "Business Adventures",
+      "titleThai": "สิบสองเรื่องจากโลกธุรกิจและวอลล์สตรีท",
+      "searchAliases": [
+        "Business Adventures: Twelve Classic Tales from the World of Wall Street",
+        "John Brooks",
+        "จอห์น บรูกส์",
+        "Bill Gates",
+        "บิล เกตส์",
+        "Warren Buffett",
+        "วอเร็น บัฟเฟตต์",
+        "บัฟเฟตต์",
+        "The New Yorker",
+        "Edsel",
+        "Xerox",
+        "Piggly Wiggly",
+        "Texas Gulf Sulphur",
+        "General Electric",
+        "GE",
+        "American Express",
+        "salad oil",
+        "น้ำมันสลัด",
+        "insider trading",
+        "เคสธุรกิจ",
+        "case study"
+      ],
+      "author": "John Brooks",
+      "editor": "",
+      "year": 2014,
+      "firstPublished": 1969,
+      "edition": "ฉบับพิมพ์ใหม่ · Open Road Media (2014)",
+      "publisher": "Open Road Media",
+      "isbn": "9781497638853",
+      "categories": [
+        "ธุรกิจและคูเมือง",
+        "การลงทุน",
+        "การตัดสินใจ",
+        "จิตวิทยา"
+      ],
+      "status": "ready",
+      "featured": false,
+      "cover": "img/books/business-adventures-moatrices.svg",
+      "coverAlt": "ภาพประกอบของ Moatrices สำหรับ Business Adventures พื้นสีแดงเลือดหมูเข้ม เป็นตู้แฟ้มคดีสิบสองช่อง แต่ละช่องคือหนึ่งบทของหนังสือ วาดเป็นลายเส้นสีทอง ได้แก่ กราฟตลาดที่ร่วงในวันเดียว กระจังหน้ารถ Edsel แบบฟอร์มภาษี 1040 นาฬิกาทราย กระดาษสำเนาสี่แผ่นที่เหมือนกัน ถังเก็บน้ำมัน กล่องคำพูดสองอันที่มีเครื่องหมายคำถาม ตะกร้าจ่ายตลาด เขื่อน แท่นพูดในที่ประชุม หมวกชุดอวกาศ และโล่ที่มีสัญลักษณ์เงินปอนด์ ด้านบนเป็นชื่อหนังสือตัวอักษรสีทอง ไม่ใช่ภาพปกของผู้จัดพิมพ์",
+      "coverCaption": "ภาพประกอบสร้างขึ้นเองโดย Moatrices ไม่ใช่ภาพปกของผู้จัดพิมพ์ · สิบสองช่องคือสิบสองบทในหนังสือ",
+      "accent": "#3a1418",
+      "shortDescription": "บทสรุปและบทวิเคราะห์ภาษาไทย 14 บท ของหนังสือที่ Warren Buffett ส่งให้ Bill Gates ยืมในปี 1991 และ Gates เรียกว่าหนังสือธุรกิจที่ดีที่สุดที่เคยอ่าน สิบสองเคสจาก The New Yorker ตั้งแต่ Edsel, Xerox, น้ำมันสลัดปลอมถึงการต้อนหุ้น Piggly Wiggly พร้อมบทเรียนสำหรับนักลงทุนวันนี้",
+      "readingMinutes": 28,
+      "labels": {
+        "readCta": "อ่านบทสรุปและบทวิเคราะห์",
+        "readingMeta": "บทสรุปและบทวิเคราะห์",
+        "proseAria": "บทสรุปและบทวิเคราะห์หนังสือ",
+        "editionLabel": "บทสรุปและบทวิเคราะห์"
+      },
+      "recommendedBy": {
+        "name": "Bill Gates",
+        "chipName": "Warren Buffett & Bill Gates",
+        "eyebrow": "แนะนำโดย · RECOMMENDED BY",
+        "quote": "Business Adventures remains the best business book I’ve ever read.",
+        "quoteLang": "en",
+        "sourceTitle": "GatesNotes · 13 ก.ค. 2014",
+        "url": "https://www.gatesnotes.com/Business-Adventures",
+        "note": "บัฟเฟตต์เป็นคนแนะนำเล่มนี้ให้ Gates หลังพบกันครั้งแรกในปี 1991 และส่งเล่มของตัวเองไปให้ยืม"
+      },
+      "purchaseLinks": [
+        {
+          "store": "Open Road Media",
+          "format": "ภาษาอังกฤษ · อีบุ๊ก / ปกอ่อน 2014",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Amazon",
+          "format": "ภาษาอังกฤษ · ปกอ่อน 2014 / Kindle",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Bookshop",
+          "format": "ภาษาอังกฤษ · ปกอ่อน 2014",
+          "url": null,
+          "affiliate": false
+        }
+      ],
+      "purchaseNote": "ฉบับภาษาอังกฤษที่พิมพ์ใหม่ปี 2014 · ราคาและพื้นที่จัดส่งดูได้จากแต่ละร้าน",
+      "affiliateDisclosure": null,
+      "sourceLinks": [
+        {
+          "title": "GatesNotes · The best business book I’ve ever read (Bill Gates, 2014)",
+          "url": "https://www.gatesnotes.com/Business-Adventures"
+        },
+        {
+          "title": "Wikipedia · Business Adventures",
+          "url": "https://en.wikipedia.org/wiki/Business_Adventures"
+        },
+        {
+          "title": "Wikipedia · John Brooks (writer)",
+          "url": "https://en.wikipedia.org/wiki/John_Brooks_(writer)"
+        },
+        {
+          "title": "Wikipedia · Kennedy Slide of 1962",
+          "url": "https://en.wikipedia.org/wiki/Kennedy_Slide_of_1962"
+        },
+        {
+          "title": "Wikipedia · Edsel",
+          "url": "https://en.wikipedia.org/wiki/Edsel"
+        },
+        {
+          "title": "Wikipedia · SEC v. Texas Gulf Sulphur Co.",
+          "url": "https://en.wikipedia.org/wiki/SEC_v._Texas_Gulf_Sulphur_Co."
+        },
+        {
+          "title": "Wikipedia · Salad oil scandal",
+          "url": "https://en.wikipedia.org/wiki/Salad_oil_scandal"
+        },
+        {
+          "title": "Wikipedia · Clarence Saunders",
+          "url": "https://en.wikipedia.org/wiki/Clarence_Saunders"
+        },
+        {
+          "title": "Wikipedia · 1967 sterling devaluation",
+          "url": "https://en.wikipedia.org/wiki/1967_sterling_devaluation"
+        },
+        {
+          "title": "The Outsiders · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-outsiders.html"
+        },
+        {
+          "title": "The Snowball · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-snowball.html"
+        }
+      ],
+      "editionNote": "ข้อมูลบรรณานุกรมอ้างอิงฉบับพิมพ์ใหม่ Business Adventures: Twelve Classic Tales from the World of Wall Street ของ John Brooks โดย Open Road Media ปี 2014 (ISBN ฉบับอีบุ๊ก) ต้นฉบับตีพิมพ์ครั้งแรกปี 1969 โดย Weybright & Talley ในนิวยอร์ก บทความทั้ง 12 เรื่องเคยลงในนิตยสาร The New Yorker มาก่อน บทความนี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices เขียนขึ้นใหม่ทั้งหมด ไม่ใช่คำแปล ไม่ได้ยกข้อความจากหนังสือ และไม่ใช่ฉบับทดแทนหนังสือ ข้อเท็จจริงของแต่ละเหตุการณ์ตรวจเทียบกับแหล่งอ้างอิงสาธารณะในรายการด้านล่าง เป็นเนื้อหาเพื่อการศึกษาและไม่ใช่คำแนะนำการลงทุน ภาพประกอบปกบนหน้านี้สร้างขึ้นเองโดย Moatrices ไม่ได้ใช้ภาพปกของผู้จัดพิมพ์",
+      "proseNote": "บทความนี้เป็นบทสรุปและบทวิเคราะห์จาก Business Adventures ไม่ใช่คำแปลหรือฉบับทดแทนหนังสือ กรุณาอ่านฉบับจริงจากผู้จัดพิมพ์",
+      "fullTitle": "Business Adventures: Twelve Classic Tales from the World of Wall Street",
+      "intro": [
+        "Business Adventures ของ John Brooks ตีพิมพ์ปี 1969 รวมบทความยาว 12 เรื่องจากนิตยสาร The New Yorker แต่ละเรื่องจับเหตุการณ์ทางธุรกิจหนึ่งเหตุการณ์ ตั้งแต่ความล้มเหลวของรถ Edsel การเติบโตของ Xerox การฉ้อโกงน้ำมันสลัด ไปจนถึงการต้อนหุ้น Piggly Wiggly ในปี 1991 Warren Buffett แนะนำหนังสือเล่มนี้ให้ Bill Gates และส่งเล่มของตัวเองไปให้ยืม ยี่สิบสามปีต่อมา Gates เขียนว่ามันยังคงเป็นหนังสือธุรกิจที่ดีที่สุดที่เขาเคยอ่าน",
+        "หน้านี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices จำนวน 14 บท เขียนขึ้นใหม่ด้วยสำนวนของเราเอง ไม่ใช่คำแปล บทแรกเล่าที่มาของหนังสือและเส้นเวลาของทั้งสิบสองเรื่อง จากนั้นไล่ทีละเคสว่าเกิดอะไรขึ้น Brooks มองเห็นอะไร และนักลงทุนวันนี้หยิบอะไรไปใช้ได้ แล้วปิดด้วยบทเรียนสิบสองบรรทัดและวิธีอ่านเล่มนี้คู่กับเล่มอื่นบนชั้น"
+      ],
+      "updatedAt": "2026-12-04",
+      "shareImage": "og-business-adventures.jpg",
+      "coverWidth": 800,
+      "coverHeight": 1200,
+      "contentFile": "data/books/business-adventures.json"
     }
   ]
 }
