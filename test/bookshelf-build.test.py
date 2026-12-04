@@ -35,6 +35,19 @@ class BookshelfBuildTests(unittest.TestCase):
         self.assertIn(book['affiliateDisclosure'], page)
         self.assertNotIn('ลิงก์ปกติ ไม่มี affiliate', page)
 
+    def test_author_only_recommended_book_with_scoreboard(self):
+        catalog = load_catalog()
+        book = next(b for b in catalog['books'] if b.get('recommendedBy') and not b['editor'])
+        page = detail(book)
+        self.assertIn(f'By {book["author"]}', page.replace('&#x27;', "'"))
+        self.assertNotIn('Edited by', page)
+        self.assertIn('class="bs-recommend"', page)
+        self.assertIn('แนะนำโดย <span lang="en">' + book['recommendedBy']['name'], collection(catalog))
+        board = next(block for chapter in book['chapters'] for block in chapter['blocks'] if block['type'] == 'scoreboard')
+        self.assertEqual(page.count('<li style="--bar:'), len(board['items']))
+        anchors = [part.split('"')[0] for part in page.split('id="tendency-')[1:]]
+        self.assertEqual(len(anchors), len(set(anchors)), 'tendency anchors must stay unique across lists')
+
 
 if __name__ == '__main__':
     unittest.main()

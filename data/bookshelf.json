@@ -485,6 +485,151 @@
       "coverWidth": 800,
       "coverHeight": 1200,
       "contentFile": "data/books/the-snowball.json"
+    },
+    {
+      "slug": "the-outsiders",
+      "title": "The Outsiders",
+      "titleThai": "แปด CEO นอกขนบ กับวิธีคิดที่มีเหตุผลแบบสุดขั้ว",
+      "searchAliases": [
+        "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success",
+        "William Thorndike",
+        "Thorndike",
+        "ธอร์นไดก์",
+        "Warren Buffett",
+        "วอเร็น บัฟเฟตต์",
+        "บัฟเฟตต์",
+        "Henry Singleton",
+        "Teledyne",
+        "John Malone",
+        "TCI",
+        "Tom Murphy",
+        "Capital Cities",
+        "Katharine Graham",
+        "Washington Post",
+        "Bill Anders",
+        "General Dynamics",
+        "Bill Stiritz",
+        "Ralston Purina",
+        "Dick Smith",
+        "General Cinema",
+        "capital allocation",
+        "การจัดสรรเงินทุน",
+        "ซื้อหุ้นคืน",
+        "buyback",
+        "CEO",
+        "ผู้บริหาร"
+      ],
+      "author": "William N. Thorndike, Jr.",
+      "editor": "",
+      "year": 2012,
+      "firstPublished": 2012,
+      "edition": "ฉบับปกแข็ง · Harvard Business Review Press",
+      "publisher": "Harvard Business Review Press",
+      "isbn": "9781422162675",
+      "categories": [
+        "ธุรกิจและคูเมือง",
+        "การลงทุน",
+        "การตัดสินใจ"
+      ],
+      "status": "ready",
+      "featured": false,
+      "cover": "img/books/the-outsiders-moatrices.svg",
+      "coverAlt": "ภาพประกอบของ Moatrices สำหรับ The Outsiders กราฟสเกลลอการิทึมบนพื้นสีเขียวหมึก แสดงเงิน 1 ดอลลาร์ที่ลงไว้ในวันแรกของ CEO แต่ละคน เส้นจางจำนวนมากแทนตลาดและคู่แข่งที่อยู่ต่ำ ส่วนเส้นสีทองแปดเส้นพุ่งขึ้นเหนือกลุ่ม ปลายเส้นคือ Anders, Stiritz, Graham, Singleton, Murphy, Malone, Smith และ Buffett ตามตัวเลขที่หนังสือรายงาน ด้านบนเป็นชื่อหนังสือตัวอักษรสีทอง ไม่ใช่ภาพปกของผู้จัดพิมพ์",
+      "coverCaption": "ภาพประกอบสร้างขึ้นเองโดย Moatrices ไม่ใช่ภาพปกของผู้จัดพิมพ์ · จุดปลายของเส้นสีทองคือผลตอบแทนที่หนังสือรายงาน ส่วนเส้นทางระหว่างทางเป็นภาพประกอบ",
+      "accent": "#163027",
+      "shortDescription": "บทสรุปและบทวิเคราะห์ภาษาไทย 12 บท ของหนังสือที่ Warren Buffett เรียกว่ายอดเยี่ยมเรื่อง CEO ที่เก่งการจัดสรรเงินทุน ไล่เรื่อง CEO แปดคนที่ชนะตลาดโดยเฉลี่ยกว่า 20 เท่า ตั้งแต่ Murphy, Singleton, Malone ถึงบัฟเฟตต์ พร้อมสิ่งที่พวกเขามีเหมือนกัน และข้อควรระวังเมื่ออ่านในวันนี้",
+      "readingMinutes": 27,
+      "labels": {
+        "readCta": "อ่านบทสรุปและบทวิเคราะห์",
+        "readingMeta": "บทสรุปและบทวิเคราะห์",
+        "proseAria": "บทสรุปและบทวิเคราะห์หนังสือ",
+        "editionLabel": "บทสรุปและบทวิเคราะห์"
+      },
+      "recommendedBy": {
+        "name": "Warren Buffett",
+        "eyebrow": "แนะนำโดย · RECOMMENDED BY",
+        "quote": "An outstanding book about CEOs who excelled at capital allocation.",
+        "quoteLang": "en",
+        "sourceTitle": "คำนิยมบนหนังสือ",
+        "url": "https://www.oreilly.com/library/view/-/9781422187586/",
+        "note": "บัฟเฟตต์เป็นทั้งคนแนะนำ และหนึ่งในแปด CEO ที่หนังสือเล่าถึง"
+      },
+      "purchaseLinks": [
+        {
+          "store": "Harvard Business Review Press",
+          "format": "ภาษาอังกฤษ · ปกแข็ง 2012 / อีบุ๊ก",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Amazon",
+          "format": "ภาษาอังกฤษ · ปกแข็ง 2012 / Kindle",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Bookshop",
+          "format": "ภาษาอังกฤษ · ปกแข็ง 2012",
+          "url": null,
+          "affiliate": false
+        }
+      ],
+      "purchaseNote": "ฉบับภาษาอังกฤษจาก Harvard Business Review Press · ราคาและพื้นที่จัดส่งดูได้จากแต่ละร้าน",
+      "affiliateDisclosure": null,
+      "sourceLinks": [
+        {
+          "title": "Harvard Business Review Press (ผ่าน O’Reilly) · ข้อมูลหนังสือและคำนิยม",
+          "url": "https://www.oreilly.com/library/view/-/9781422187586/"
+        },
+        {
+          "title": "Berkshire Hathaway · จดหมายถึงผู้ถือหุ้นปี 1987 (CEO กับการจัดสรรเงินทุน)",
+          "url": "https://www.berkshirehathaway.com/letters/1987.html"
+        },
+        {
+          "title": "Berkshire Hathaway · คลังจดหมายถึงผู้ถือหุ้น",
+          "url": "https://www.berkshirehathaway.com/letters/letters.html"
+        },
+        {
+          "title": "Shortform · สรุปผลตอบแทนของ CEO ทั้งแปดคน",
+          "url": "https://www.shortform.com/blog/8-best-ceos-of-all-time-outsiders/"
+        },
+        {
+          "title": "The Investor’s Podcast · Executive Summary: The Outsiders",
+          "url": "https://www.theinvestorspodcast.com/billionaire-book-club-executive-summary/the-outsiders"
+        },
+        {
+          "title": "Eagle Point Capital · Radical Rationality: Outsider Management",
+          "url": "https://eaglepointcapital.substack.com/p/radical-rationality-outsider-management"
+        },
+        {
+          "title": "25iq · A Dozen Things I’ve Learned about Great CEOs from The Outsiders",
+          "url": "https://25iq.com/2014/05/26/a-dozen-things-ive-learned-about-great-ceos-from-the-outsiders-written-by-william-thorndike/"
+        },
+        {
+          "title": "The Snowball · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-snowball.html"
+        },
+        {
+          "title": "The Intelligent Investor · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/intelligent-investor.html"
+        },
+        {
+          "title": "Reverse DCF · เครื่องคิดเลขของ Moatrices",
+          "url": "reverse-dcf.html"
+        }
+      ],
+      "editionNote": "ข้อมูลบรรณานุกรมอ้างอิงฉบับปกแข็ง The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success ของ William N. Thorndike, Jr. ตีพิมพ์โดย Harvard Business Review Press ปี 2012 บทความนี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices เขียนขึ้นใหม่ทั้งหมด ไม่ใช่คำแปล ไม่ได้ยกข้อความจากหนังสือ ยกเว้นคำนิยมสั้นๆ ของบัฟเฟตต์ และไม่ใช่ฉบับทดแทนหนังสือ ตัวเลขผลตอบแทนเป็นตัวเลขตามที่หนังสือรายงาน ตรวจเทียบกับบทสรุปที่เผยแพร่สาธารณะในรายการแหล่งอ้างอิง ช่วงเวลาและวิธีวัดของแต่ละคนไม่เท่ากัน จึงใช้เทียบกับตลาดในช่วงเดียวกันเท่านั้น เป็นเนื้อหาเพื่อการศึกษาและไม่ใช่คำแนะนำการลงทุน ภาพประกอบปกบนหน้านี้สร้างขึ้นเองโดย Moatrices ไม่ได้ใช้ภาพปกของผู้จัดพิมพ์",
+      "proseNote": "บทความนี้เป็นบทสรุปและบทวิเคราะห์จาก The Outsiders ไม่ใช่คำแปลหรือฉบับทดแทนหนังสือ กรุณาอ่านฉบับจริงจากผู้จัดพิมพ์",
+      "fullTitle": "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success",
+      "intro": [
+        "The Outsiders ของ William N. Thorndike, Jr. ตีพิมพ์ปี 2012 เล่าเรื่อง CEO แปดคนที่ผลตอบแทนต่อผู้ถือหุ้นชนะ S&P 500 โดยเฉลี่ยกว่า 20 เท่าตลอดช่วงที่บริหาร ทั้งที่ชื่อของพวกเขาแทบไม่เคยขึ้นปกนิตยสารธุรกิจ คนหนึ่งเป็นนักบินอวกาศ คนหนึ่งเป็นภรรยาที่ต้องรับตำแหน่งเพราะสามีเสียชีวิต อีกคนคือ Warren Buffett ซึ่งเป็นทั้งตัวละครในเล่ม และคนที่เรียกหนังสือเล่มนี้ว่ายอดเยี่ยมเรื่อง CEO ที่เก่งการจัดสรรเงินทุน",
+        "หน้านี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices จำนวน 12 บท เขียนขึ้นใหม่ด้วยสำนวนของเราเอง ไม่ใช่คำแปล เริ่มจากไม้บรรทัดที่ Thorndike ใช้วัด CEO และเครื่องมือห้าอย่างของการจัดสรรเงินทุน ไล่เรื่องของ CEO ทีละคน แล้วปิดด้วยสิ่งที่ทั้งแปดคนมีเหมือนกัน และข้อควรระวังเมื่อนำบทเรียนเหล่านี้มาใช้ในตลาดวันนี้"
+      ],
+      "updatedAt": "2026-12-04",
+      "shareImage": "og-the-outsiders.jpg",
+      "coverWidth": 800,
+      "coverHeight": 1200,
+      "contentFile": "data/books/the-outsiders.json"
     }
   ]
 }

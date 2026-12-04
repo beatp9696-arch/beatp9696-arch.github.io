@@ -273,3 +273,54 @@
   .bs-reader-header .bs-eyebrow { font-size: 9px; letter-spacing: .08em; }
   .bs-reader-dialog { padding: 20px; }
 }
+
+/* Recommendation shown under the byline (books chosen because someone notable recommended them). */
+.book-detail-page { --book-gold: #8a6a24; }
+:root[data-theme="dark"] .book-detail-page { --book-gold: #d2b46a; }
+.book-detail-page .bs-recommend { margin: 28px 0 0; padding: 18px 20px 16px 22px; border-left: 2px solid var(--book-gold); background: linear-gradient(90deg, color-mix(in srgb, var(--book-gold) 11%, transparent), transparent 80%); }
+.book-detail-page .bs-recommend .bs-eyebrow { margin: 0 0 8px; color: var(--book-gold); letter-spacing: .1em; }
+.book-detail-page .bs-recommend blockquote { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.book-detail-page .bs-recommend blockquote::before, .book-detail-page .bs-recommend blockquote::after { content: none; display: none; }
+.book-detail-page .bs-recommend blockquote p { margin: 0 0 10px; color: var(--text); font: italic 400 clamp(19px, 1.35vw, 25px)/1.55 'Book Serif', Georgia, serif; text-wrap: pretty; }
+.book-detail-page .bs-recommend figcaption { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.book-detail-page .bs-recommend figcaption strong { color: var(--text); font-weight: 600; }
+.book-detail-page .bs-recommend figcaption a { color: var(--accent); text-underline-offset: 4px; }
+.book-detail-page .bs-recommend figcaption span { display: block; margin-top: 4px; }
+
+/* Scoreboard: $1 at the start of a tenure on a log scale (one series, so no legend; every bar is labelled). */
+.book-detail-page .bs-scoreboard { --who: 178px; --val: 96px; margin: 34px 0 38px; padding: 24px 22px 16px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+.book-detail-page .bs-scoreboard figcaption { display: grid; gap: 4px; margin-bottom: 18px; }
+.book-detail-page .bs-scoreboard figcaption .bs-eyebrow { margin: 0; }
+.book-detail-page .bs-scoreboard figcaption strong { color: var(--text); font-size: clamp(18px, 1.25vw, 22px); line-height: 1.6; font-weight: 600; }
+.book-detail-page .bs-scoreboard figcaption > span:last-child { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.bs-score-axis { position: relative; height: 18px; margin: 0 calc(var(--val) + 22px) 2px calc(var(--who) + 22px); color: var(--muted); font: 500 10px/18px 'IBM Plex Mono', monospace; }
+.bs-score-axis span { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; }
+.bs-score-axis span:first-child { transform: none; }
+.bs-score-axis span:last-child { transform: translateX(-100%); }
+.book-detail-page .bs-scoreboard ol { list-style: none; margin: 0; padding: 0; }
+.book-detail-page .bs-scoreboard li { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) var(--val); align-items: center; gap: 14px; margin: 0; padding: 9px 8px; border-top: 1px solid var(--border); border-radius: 2px; }
+.book-detail-page .bs-scoreboard li:hover { background: var(--accent-tint); }
+.book-detail-page .bs-scoreboard li p { margin: 0; line-height: 1.45; }
+.bs-score-who strong { display: block; color: var(--text); font: 600 15px/1.45 var(--font-head); }
+.bs-score-who span, .bs-score-value span { display: block; color: var(--muted); font-size: 11.5px; }
+.bs-score-track { position: relative; height: 14px; border-right: 1px solid var(--border); background: linear-gradient(to right, var(--border) 1px, transparent 1px) 0 0 / 25% 100%; }
+.bs-score-bar { position: absolute; left: 0; top: 3px; bottom: 3px; width: var(--bar); border-radius: 0 4px 4px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, transparent), var(--accent)); transform-origin: left center; }
+.bs-score-value { text-align: right; }
+.bs-score-value strong { color: var(--text); font: 500 15px/1.45 'IBM Plex Mono', monospace; }
+.book-detail-page .bs-scoreboard .bs-score-source { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .book-detail-page .bs-scoreboard li { view-timeline: --bs-score-row block; }
+    .bs-score-bar { animation: bs-score-grow linear both; animation-timeline: --bs-score-row; animation-range: entry 0% entry 100%; }
+    @keyframes bs-score-grow { from { transform: scaleX(0); } }
+  }
+}
+@media (max-width: 600px) {
+  .book-detail-page .bs-scoreboard { --val: 84px; padding: 20px 14px 14px; }
+  .book-detail-page .bs-scoreboard li { grid-template-columns: minmax(0, 1fr) var(--val); gap: 4px 12px; padding: 10px 4px; }
+  .bs-score-who { grid-column: 1 / -1; }
+  .bs-score-who strong, .bs-score-who span { display: inline; }
+  .bs-score-who span::before { content: ' · '; }
+  .bs-score-axis { margin-left: 4px; margin-right: calc(var(--val) + 16px); }
+  .bs-score-axis span:nth-child(even) { display: none; }
+}

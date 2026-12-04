@@ -197,3 +197,6 @@
 }
 
 .bookshelf-page .site-nav a[aria-current="page"] { color: var(--accent); }
+.bs-recommended { display: flex; align-items: center; gap: 8px; margin: 14px 0 -4px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.bs-recommended::before { content: ''; width: 7px; height: 7px; flex: none; background: #b08d3e; transform: rotate(45deg); }
+.bs-recommended span { color: var(--text); }

@@ -3,6 +3,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import re
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -27,6 +28,16 @@ def labels(book):
 
 def contributor(book):
     return CONTRIBUTORS[book.get("editorRole", "editor")]
+
+
+def byline(book):
+    """A book written by one author (no editor, translator or commentary) is credited to the author."""
+    return f"{contributor(book)[0]} {book['editor']}" if book["editor"] else f"By {book['author']}"
+
+
+def scoreboard_width(value, top):
+    """Bar length on a log scale from $1 (0%) to the scale's top (100%)."""
+    return max(1.5, round(100 * math.log10(value) / math.log10(top), 2))
 
 
 def source_href(url, prefix=DETAIL_PREFIX):
@@ -58,9 +69,12 @@ def load_catalog():
         for chapter in book["chapters"]:
             assert chapter["title"] and chapter["blocks"]
             for block in chapter["blocks"]:
-                assert block["type"] in {"paragraph", "heading", "note", "list", "tendencies", "talks"}
+                assert block["type"] in {"paragraph", "heading", "note", "list", "tendencies", "talks", "scoreboard"}
                 if block["type"] == "talks":
                     links.extend(block["items"])
+                if block["type"] == "scoreboard":
+                    assert block["items"] and block["caption"] and block["source"]
+                    assert all(1 < item["value"] <= block["scaleMax"] for item in block["items"]), "Scoreboard value outside the scale"
         for link in links:
             url = link.get("href", link.get("url"))
             if url.startswith("https://"):
@@ -71,6 +85,9 @@ def load_catalog():
             assert target.is_file(), f"Missing local link: {url}"
             if path.fragment:
                 assert f'id="{path.fragment}"' in target.read_text(), f"Missing anchor: {url}"
+        if book.get("recommendedBy"):
+            rec = book["recommendedBy"]
+            assert rec["name"] and rec["quote"] and urlsplit(rec["url"]).scheme == "https", "Unverifiable recommendation"
         for link in book["purchaseLinks"]:
             if link.get("url"):
                 assert urlsplit(link["url"]).scheme == "https" and link.get("verifiedAt"), "Unverified purchase URL"
@@ -116,7 +133,7 @@ def cover(book, prefix="", lazy=False):
 
 
 def book_schema(book):
-    return {"@type": "Book", "@id": BASE_URL + "/books/" + book["slug"] + ".html#book", "name": book["title"], "author": {"@type": "Person", "name": book["author"]}, contributor(book)[2]: {"@type": "Person", "name": book["editor"]}, "datePublished": str(book["year"]), "bookEdition": book["edition"], **({"isbn": book["isbn"]} if book.get("isbn") else {}), "inLanguage": book.get("language", "en"), "image": BASE_URL + "/" + book["cover"], "publisher": {"@type": "Organization", "name": book["publisher"]}}
+    return {"@type": "Book", "@id": BASE_URL + "/books/" + book["slug"] + ".html#book", "name": book["title"], "author": {"@type": "Person", "name": book["author"]}, **({contributor(book)[2]: {"@type": "Person", "name": book["editor"]}} if book["editor"] else {}), "datePublished": str(book["year"]), "bookEdition": book["edition"], **({"isbn": book["isbn"]} if book.get("isbn") else {}), "inLanguage": book.get("language", "en"), "image": BASE_URL + "/" + book["cover"], "publisher": {"@type": "Organization", "name": book["publisher"]}}
 
 
 def reading_sections(book):
@@ -124,7 +141,8 @@ def reading_sections(book):
         ('sources', 'Sources & Bibliography')]
 
 
-def render_block(block):
+def render_block(block, first_tendency=1):
+    """first_tendency keeps tendency anchors unique when a book has more than one numbered list."""
     kind = block['type']
     if kind == 'paragraph':
         return f'<p>{E(block["text"])}</p>'
@@ -137,25 +155,40 @@ def render_block(block):
         return '<ul>' + ''.join(f'<li>{E(item)}</li>' for item in block['items']) + '</ul>'
     if kind == 'tendencies':
         return '<ol class="bs-tendencies">' + ''.join(
-            f'<li id="tendency-{i:02d}"><span class="bs-item-number" aria-hidden="true">{i:02d}</span><div><h3>{E(item["title"])}</h3><p class="bs-term" lang="en">{E(item["english"])}</p><p>{E(item["text"])}</p></div></li>'
+            f'<li id="tendency-{first_tendency + i - 1:02d}"><span class="bs-item-number" aria-hidden="true">{i:02d}</span><div><h3>{E(item["title"])}</h3><p class="bs-term" lang="en">{E(item["english"])}</p><p>{E(item["text"])}</p></div></li>'
             for i, item in enumerate(block['items'], 1)) + '</ol>'
     if kind == 'talks':
         return '<ol class="bs-talks">' + ''.join(
             f'<li><span class="bs-item-number" aria-hidden="true">{i:02d}</span><div><h3 lang="en">{E(item["title"])}</h3><p>{E(item["text"])}</p><a class="bs-original-link" href="{E(item["href"])}">ต้นฉบับสุนทรพจน์ {i} ↗</a></div></li>'
             for i, item in enumerate(block['items'], 1)) + '</ol>'
+    if kind == 'scoreboard':
+        top = block['scaleMax']
+        ticks = ''.join(f'<span style="--at:{scoreboard_width(10 ** n, top) if n else 0}%">${10 ** n:,}</span>' for n in range(0, int(math.log10(top)) + 1))
+        rows = ''.join(
+            f'<li style="--bar:{scoreboard_width(item["value"], top)}%"><p class="bs-score-who"><strong lang="en">{E(item["name"])}</strong><span lang="en">{E(item["company"])} · {E(item["years"])}</span></p>'
+            f'<div class="bs-score-track" aria-hidden="true"><span class="bs-score-bar"></span></div>'
+            f'<p class="bs-score-value"><strong>${item["value"]:,}</strong><span>{E(item["cagr"])} ต่อปี</span></p></li>'
+            for item in block['items'])
+        return (f'<figure class="bs-scoreboard"><figcaption><span class="bs-eyebrow">{E(block.get("eyebrow", "SCOREBOARD"))}</span><strong>{E(block["caption"])}</strong><span>{E(block.get("scaleNote", ""))}</span></figcaption>'
+                f'<div class="bs-score-axis" aria-hidden="true">{ticks}</div><ol>{rows}</ol><p class="bs-score-source">{E(block["source"])}</p></figure>')
     raise ValueError(f'Unknown book content block: {kind}')
 
 
 def render_chapters(book):
     sections = []
+    tendencies = 0
     for i, chapter in enumerate(book['chapters'], 1):
         references = []
         for slug in chapter.get('references', []):
             source = next((source for source in book['sourceLinks'] if source['url'].rstrip('/').rsplit('/', 1)[-1] == slug), None)
             assert source, f'Missing chapter source: {slug}'
             references.append(f'<a href="{E(source_href(source["url"]))}">{E(source["title"].split(" · ")[0])} ↗</a>')
+        rendered = []
+        for block in chapter["blocks"]:
+            rendered.append(render_block(block, tendencies + 1))
+            tendencies += len(block["items"]) if block["type"] == "tendencies" else 0
         source_line = f'<p class="bs-source-reference">{E(chapter.get("referencesLabel", "ต้นฉบับ"))} · ' + ' / '.join(references) + '</p>' if references else ''
-        sections.append(f'<section class="bs-chapter" id="{E(chapter["id"])}"><p class="bs-eyebrow">บทที่ {i:02d}</p><h2>{E(chapter["title"])}</h2><p class="bs-chapter-subtitle"><span lang="en">{E(chapter["subtitle"])}</span></p>{"".join(render_block(block) for block in chapter["blocks"])}{source_line}</section>')
+        sections.append(f'<section class="bs-chapter" id="{E(chapter["id"])}"><p class="bs-eyebrow">บทที่ {i:02d}</p><h2>{E(chapter["title"])}</h2><p class="bs-chapter-subtitle"><span lang="en">{E(chapter["subtitle"])}</span></p>{"".join(rendered)}{source_line}</section>')
     return '\n'.join(sections)
 
 
@@ -291,7 +324,9 @@ def collection(catalog):
         </section>'''
     cards = []
     for number, b in enumerate(books, 1):
-        search = " ".join([b["title"], b["titleThai"], b["author"], b["editor"], *b.get("searchAliases", []), *b["categories"]])
+        search = " ".join([b["title"], b["titleThai"], b["author"], b["editor"], *b.get("searchAliases", []), *b["categories"], *([b["recommendedBy"]["name"]] if b.get("recommendedBy") else [])])
+        recommended = f'<p class="bs-recommended">แนะนำโดย <span lang="en">{E(b["recommendedBy"]["name"])}</span></p>' if b.get("recommendedBy") else ''
+
         title = f'<h3 class="bs-book-title" lang="en">{E(b["title"])}</h3>'
         link = f'books/{b["slug"]}.html'
         visual = cover(b, lazy=True)
@@ -300,7 +335,7 @@ def collection(catalog):
             title = f'<a href="{link}">{title}</a>'
         cards.append(f'''<article class="bs-card" data-book data-search="{E(search)}" data-categories="{E(json.dumps(b['categories'], ensure_ascii=False))}">
           <div class="bs-card-art">{visual}<span class="bs-card-number">{number:02d}</span></div>
-          <div class="bs-card-meta"><span class="bs-status">{STATUS[b['status']]}</span><span>{b['readingMinutes']} นาที</span></div>{title}<p class="bs-author">{E(b['author'])}</p><p>{E(b['shortDescription'])}</p><p class="bs-categories">{' · '.join(E(c) for c in b['categories'])}</p>
+          <div class="bs-card-meta"><span class="bs-status">{STATUS[b['status']]}</span><span>{b['readingMinutes']} นาที</span></div>{recommended}{title}<p class="bs-author">{E(b['author'])}</p><p>{E(b['shortDescription'])}</p><p class="bs-categories">{' · '.join(E(c) for c in b['categories'])}</p>
         </article>''')
     filters = ''.join(f'<button type="button" data-category="{E(c)}" aria-pressed="false">{E(c)}</button>' for c in catalog["categories"])
     body = f'''<header class="bs-intro"><div><p class="bs-eyebrow">MOATRICES / THE READING ROOM</p><h1 lang="en">Bookshelf<span>.</span></h1></div><p class="bs-intro-copy">อ่านให้กว้าง คิดให้รอบ<br><span>หนังสือว่าด้วยธุรกิจ การลงทุน และการตัดสินใจ<br>เลือกเล่มที่ช่วยต่อยอดคำถามของคุณ</span></p></header>
@@ -331,11 +366,17 @@ def detail(b):
     sources = ''.join(f'<li><a href="{E(source_href(link["url"]))}">{E(link["title"])}</a></li>' for link in b["sourceLinks"])
     toc = chapter_links(b)
     date = datetime.date.fromisoformat(b["updatedAt"]).strftime("%d/%m/%Y")
+    rec = b.get("recommendedBy")
+    recommendation = ''
+    if rec:
+        rec_note = f'<span>{E(rec["note"])}</span>' if rec.get("note") else ''
+        recommendation = (f'<figure class="bs-recommend"><p class="bs-eyebrow">{E(rec.get("eyebrow", "RECOMMENDED BY"))}</p><blockquote lang="{E(rec.get("quoteLang", "en"))}"><p>“{E(rec["quote"])}”</p></blockquote>'
+                          f'<figcaption><strong lang="en">{E(rec["name"])}</strong> · <a href="{E(rec["url"])}">{E(rec["sourceTitle"])} ↗</a>{rec_note}</figcaption></figure>')
     body = f'''<nav class="bs-breadcrumb" aria-label="เส้นทางหน้า"><a href="../index.html">Moatrices</a><span>/</span><a href="../books.html">Bookshelf</a><span>/</span><span aria-current="page">{E(b['title'])}</span></nav>
       <div class="bs-detail-layout">
         <figure class="bs-detail-art"><div class="bs-stage">{cover(b, '../')}</div><figcaption class="bs-sr">{E(b.get('coverCaption', f"ปกฉบับปี {b['year']} · ตีพิมพ์ครั้งแรก {b['firstPublished']}"))}</figcaption></figure>
         <div class="bs-detail-content">
-        <header class="bs-detail-copy" id="book-intro"><h1 class="bs-book-title" lang="en">{E(b.get('fullTitle', b['title']))}</h1><p class="bs-author" lang="en">{E(contributor(b)[0])} {E(b['editor'])}</p>
+        <header class="bs-detail-copy" id="book-intro"><h1 class="bs-book-title" lang="en">{E(b.get('fullTitle', b['title']))}</h1><p class="bs-author" lang="en">{E(byline(b))}</p>{recommendation}
           <div class="bs-actions"><a class="bs-button bs-button-primary" href="#summary">{E(L['readCta'])} <span aria-hidden="true">→</span></a><button class="bs-button" type="button" data-open-toc hidden>ดูสารบัญ</button></div><p class="bs-reading-meta">{E(L['readingMeta'])} · {b['readingMinutes']} นาที · {len(reading_sections(b))} บท</p>
           <div class="bs-book-intro"><h2 class="bs-intro-heading">หนังสือเล่มนี้เกี่ยวกับอะไร</h2>{paragraphs(b.get('intro', [b['shortDescription']]))}</div>
           <a class="bs-buy-jump" href="#purchase">ดูตัวเลือกการซื้อ ↓</a>
@@ -347,7 +388,7 @@ def detail(b):
       <aside class="bs-toc"><p class="bs-eyebrow">READING GUIDE</p><h2>IN THIS ARTICLE</h2><nav aria-label="สารบัญบทความ">{toc}</nav><span class="bs-small">ประมาณ {b['readingMinutes']} นาที</span></aside>
       <article class="bs-prose" aria-label="{E(L['proseAria'])}">{f'<p class="bs-editor-note">{E(b["proseNote"])}</p>' if b.get('proseNote') else ''}
         {sections}
-        <section class="bs-chapter" id="sources"><p class="bs-eyebrow">บทที่ {len(reading_sections(b)):02d}</p><h2>แหล่งอ้างอิงและข้อมูลหนังสือ</h2><dl class="bs-facts"><dt>ชื่อหนังสือ</dt><dd>{E(b['title'])}</dd><dt>ผู้เขียน</dt><dd>{E(b['author'])}</dd><dt>{E(contributor(b)[1])}</dt><dd>{E(b['editor'])}</dd><dt>ฉบับที่อ้างถึง</dt><dd>{E(b['edition'])} · {b['year']}</dd><dt>สำนักพิมพ์</dt><dd>{E(b['publisher'])}</dd>{f'<dt>ISBN</dt><dd>{E(b["isbn"])}</dd>' if b.get('isbn') else ''}<dt>อัปเดตบทความ</dt><dd><time datetime="{b['updatedAt']}">{date}</time></dd></dl><p class="bs-small">{E(b['editionNote'])}</p><ul class="bs-sources">{sources}</ul></section>
+        <section class="bs-chapter" id="sources"><p class="bs-eyebrow">บทที่ {len(reading_sections(b)):02d}</p><h2>แหล่งอ้างอิงและข้อมูลหนังสือ</h2><dl class="bs-facts"><dt>ชื่อหนังสือ</dt><dd>{E(b['title'])}</dd><dt>ผู้เขียน</dt><dd>{E(b['author'])}</dd>{f"<dt>{E(contributor(b)[1])}</dt><dd>{E(b['editor'])}</dd>" if b['editor'] else ''}<dt>ฉบับที่อ้างถึง</dt><dd>{E(b['edition'])} · {b['year']}</dd><dt>สำนักพิมพ์</dt><dd>{E(b['publisher'])}</dd>{f'<dt>ISBN</dt><dd>{E(b["isbn"])}</dd>' if b.get('isbn') else ''}<dt>อัปเดตบทความ</dt><dd><time datetime="{b['updatedAt']}">{date}</time></dd></dl><p class="bs-small">{E(b['editionNote'])}</p><ul class="bs-sources">{sources}</ul></section>
       </article></div></div></div>'''
     chapters = reading_sections(b)
     for i, (key, _) in enumerate(chapters):
