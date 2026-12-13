@@ -82,6 +82,9 @@ explanation, not a full translation of the book.
 `contentFile` contains ordered `chapters` with stable IDs, titles, subtitles,
 content blocks and source references. Supported blocks are paragraphs, headings,
 paraphrased notes, lists, numbered psychological tendencies and talk descriptions.
+A `checklist` block (used by Common Stocks and Uncommon Profits) groups a numbered list into a
+small map: `groups[].items[]` carry `number`, `label` and `href`, and the build fails unless each
+`href` names a chapter id or a `tendency-NN` anchor that the book's numbered lists actually produce.
 Chapter numbering, all contents menus and next links use the same ordered list.
 The Almanack edition includes 25 psychological tendencies and all 11 talks,
 approximately 4,969 words / 25 minutes at 200 words per minute using

@@ -66,10 +66,20 @@ def load_catalog():
         assert not set(chapter_ids) & {"summary", "sources", "purchase", "book-intro"}
         assert all(re.fullmatch(r"[a-z0-9-]+", key) for key in chapter_ids)
         links = list(book["sourceLinks"]) + ([{"href": book["fullArticle"]}] if book.get("fullArticle") else [])
+        # Numbered items get book-wide anchors tendency-01, -02, ... in reading order (see render_chapters).
+        item_count = sum(len(block["items"]) for chapter in book["chapters"] for block in chapter["blocks"] if block["type"] == "tendencies")
+        anchors = set(chapter_ids) | {f"tendency-{n:02d}" for n in range(1, item_count + 1)}
         for chapter in book["chapters"]:
             assert chapter["title"] and chapter["blocks"]
             for block in chapter["blocks"]:
-                assert block["type"] in {"paragraph", "heading", "note", "list", "tendencies", "talks", "scoreboard", "timeline"}
+                assert block["type"] in {"paragraph", "heading", "note", "list", "tendencies", "talks", "scoreboard", "timeline", "checklist"}
+                if block["type"] == "checklist":
+                    assert block["groups"] and block["caption"]
+                    for group in block["groups"]:
+                        assert group["title"] and group["items"]
+                        for item in group["items"]:
+                            assert item["label"] and int(item["number"]) > 0
+                            assert item["href"].lstrip("#") in anchors, f"Checklist link to a missing anchor: {item['href']}"
                 if block["type"] == "talks":
                     links.extend(block["items"])
                 if block["type"] == "scoreboard":
@@ -185,6 +195,17 @@ def render_block(block, first_tendency=1):
             for item in block['items'])
         return (f'<figure class="bs-timeline"><figcaption><span class="bs-eyebrow">{E(block.get("eyebrow", "TIMELINE"))}</span><strong>{E(block["caption"])}</strong></figcaption>'
                 f'<ol>{rows}</ol></figure>')
+    if kind == 'checklist':
+        groups = ''.join(
+            f'<li><p class="bs-check-group"><strong>{E(group["title"])}</strong>'
+            + (f'<span lang="en">{E(group["english"])}</span>' if group.get("english") else '')
+            + '</p><ol>'
+            + ''.join(f'<li><a href="{E(item["href"])}"><span class="bs-check-num">{int(item["number"]):02d}</span><span>{E(item["label"])}</span></a></li>' for item in group['items'])
+            + '</ol></li>'
+            for group in block['groups'])
+        note = f'<p class="bs-check-note">{E(block["note"])}</p>' if block.get('note') else ''
+        return (f'<figure class="bs-checklist"><figcaption><span class="bs-eyebrow">{E(block.get("eyebrow", "CHECKLIST"))}</span><strong>{E(block["caption"])}</strong></figcaption>'
+                f'<ol class="bs-check-groups">{groups}</ol>{note}</figure>')
     raise ValueError(f'Unknown book content block: {kind}')
 
 

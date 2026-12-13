@@ -775,6 +775,176 @@
       "coverWidth": 800,
       "coverHeight": 1200,
       "contentFile": "data/books/business-adventures.json"
+    },
+    {
+      "slug": "common-stocks-uncommon-profits",
+      "title": "Common Stocks and Uncommon Profits",
+      "titleThai": "สิบห้าคำถามก่อนซื้อหุ้นเติบโต",
+      "searchAliases": [
+        "Common Stocks and Uncommon Profits and Other Writings",
+        "Philip Fisher",
+        "Phil Fisher",
+        "ฟิลิป ฟิชเชอร์",
+        "Fisher",
+        "ฟิชเชอร์",
+        "Kenneth Fisher",
+        "Ken Fisher",
+        "Warren Buffett",
+        "วอเร็น บัฟเฟตต์",
+        "บัฟเฟตต์",
+        "scuttlebutt",
+        "สกัตเติลบัตต์",
+        "fifteen points",
+        "15 points",
+        "สิบห้าข้อ",
+        "Conservative Investors Sleep Well",
+        "Developing an Investment Philosophy",
+        "Motorola",
+        "Raychem",
+        "growth stock",
+        "หุ้นเติบโต",
+        "quality investing",
+        "หุ้นคุณภาพ"
+      ],
+      "author": "Philip A. Fisher",
+      "editor": "",
+      "year": 2003,
+      "firstPublished": 1958,
+      "edition": "ฉบับ Wiley Investment Classics · รวมงานเขียน (2003)",
+      "publisher": "John Wiley & Sons",
+      "isbn": "9780471445500",
+      "categories": [
+        "การลงทุน",
+        "ธุรกิจและคูเมือง",
+        "การตัดสินใจ"
+      ],
+      "status": "ready",
+      "featured": false,
+      "cover": "img/books/common-stocks-uncommon-profits-moatrices.svg",
+      "coverAlt": "ภาพประกอบของ Moatrices สำหรับ Common Stocks and Uncommon Profits พื้นสีม่วงเข้มเกือบดำ ตรงกลางเป็นโรงงานหลังคาฟันเลื่อยลายเส้นสีทองแดงอยู่ในวงกลม ล้อมด้วยจุดสิบห้าจุดเรียงเป็นวงแทนสิบห้าคำถาม จุดบนสุดเป็นรูปข้าวหลามตัดแทนข้อความซื่อตรง รอบนอกมีเหรียญห้าเหรียญแทนแหล่งข่าวของ scuttlebutt ได้แก่ลูกค้า ซัพพลายเออร์ คู่แข่ง อดีตพนักงาน และนักวิจัย เชื่อมเข้าหาโรงงานด้วยเส้นประ ด้านบนเป็นชื่อหนังสือตัวอักษรสีทอง ไม่ใช่ภาพปกของผู้จัดพิมพ์",
+      "coverCaption": "ภาพประกอบสร้างขึ้นเองโดย Moatrices ไม่ใช่ภาพปกของผู้จัดพิมพ์ · หนังสือตีพิมพ์ครั้งแรกปี 1958 ฉบับที่อ้างอิงคือฉบับรวมงานเขียนของ Wiley ปี 2003",
+      "accent": "#2a1a31",
+      "shortDescription": "บทสรุปและบทวิเคราะห์ภาษาไทย 13 บท ของหนังสือที่ Warren Buffett จัดไว้รองจากเพียงสองเล่มของ Graham ในรายชื่อหนังสือที่ดีที่สุดสำหรับนักลงทุนที่จริงจัง ครอบคลุม scuttlebutt สิบห้าคำถามก่อนซื้อ จังหวะซื้อและขาย สิบข้อห้าม สี่มิติของการลงทุนที่นอนหลับสบาย และสิ่งที่บัฟเฟตต์รับมาจาก Fisher",
+      "readingMinutes": 41,
+      "labels": {
+        "readCta": "อ่านบทสรุปและบทวิเคราะห์",
+        "readingMeta": "บทสรุปและบทวิเคราะห์",
+        "proseAria": "บทสรุปและบทวิเคราะห์หนังสือ",
+        "editionLabel": "บทสรุปและบทวิเคราะห์"
+      },
+      "recommendedBy": {
+        "name": "Warren Buffett",
+        "eyebrow": "แนะนำโดย · RECOMMENDED BY",
+        "quote": "…a book that ranks behind only The Intelligent Investor and the 1940 edition of Security Analysis in the all-time-best list for the serious investor.",
+        "quoteLang": "en",
+        "sourceTitle": "จดหมายถึงผู้ถือหุ้น Berkshire Hathaway ประจำปี 2012",
+        "url": "https://www.berkshirehathaway.com/letters/2012ltr.pdf",
+        "note": "สองเล่มที่บัฟเฟตต์จัดไว้ก่อนหน้า คือ The Intelligent Investor และ Security Analysis มีอยู่บนชั้นนี้แล้ว"
+      },
+      "purchaseLinks": [
+        {
+          "store": "Wiley",
+          "format": "ภาษาอังกฤษ · ปกอ่อน 2003 / อีบุ๊ก",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Amazon",
+          "format": "ภาษาอังกฤษ · ปกอ่อน 2003 / Kindle",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Bookshop",
+          "format": "ภาษาอังกฤษ · ปกอ่อน 2003",
+          "url": null,
+          "affiliate": false
+        }
+      ],
+      "purchaseNote": "ฉบับภาษาอังกฤษจาก Wiley · ราคาและพื้นที่จัดส่งดูได้จากแต่ละร้าน",
+      "affiliateDisclosure": null,
+      "sourceLinks": [
+        {
+          "title": "Berkshire Hathaway · จดหมายถึงผู้ถือหุ้นประจำปี 2012 (อันดับของหนังสือและบทว่าด้วยเงินปันผล)",
+          "url": "https://www.berkshirehathaway.com/letters/2012ltr.pdf"
+        },
+        {
+          "title": "Berkshire Hathaway · จดหมายถึงผู้ถือหุ้นประจำปี 1989 (Mistakes of the First Twenty-five Years)",
+          "url": "https://www.berkshirehathaway.com/letters/1989.html"
+        },
+        {
+          "title": "Forbes · How Omaha Beats Wall Street (1 พฤศจิกายน 1969)",
+          "url": "https://www.forbes.com.au/news/billionaires/how-omaha-beats-wall-street-forbes-first-warren-buffett-story-from-1969/"
+        },
+        {
+          "title": "Forbes (19 ตุลาคม 1987) · What We Can Learn from Phil Fisher (ฉบับเผยแพร่ซ้ำ)",
+          "url": "https://www.rbcpa.com/commentary-archive/oct-19-1987/"
+        },
+        {
+          "title": "Wikipedia · Philip Arthur Fisher",
+          "url": "https://en.wikipedia.org/wiki/Philip_Arthur_Fisher"
+        },
+        {
+          "title": "WorldCat · Common Stocks and Uncommon Profits and Other Writings",
+          "url": "https://search.worldcat.org/title/907609969"
+        },
+        {
+          "title": "GuruFocus · Developing An Investment Philosophy: Chapter 2 (บทสรุปโดย Saj Karsan)",
+          "url": "https://www.gurufocus.com/news/85966/developing-an-investment-philosophy-chapter-2"
+        },
+        {
+          "title": "GuruFocus · Developing An Investment Philosophy: Chapter 4 (บทสรุปโดย Saj Karsan)",
+          "url": "https://www.gurufocus.com/news/86783/developing-an-investment-philosophy-chapter-4"
+        },
+        {
+          "title": "Arizona State University · Do Stocks Outperform Treasury Bills? (Bessembinder, 2018)",
+          "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills"
+        },
+        {
+          "title": "Wikipedia · Scuttlebutt",
+          "url": "https://en.wikipedia.org/wiki/Scuttlebutt"
+        },
+        {
+          "title": "Wikipedia · Regulation Fair Disclosure",
+          "url": "https://en.wikipedia.org/wiki/Regulation_Fair_Disclosure"
+        },
+        {
+          "title": "Wikipedia · Nifty Fifty",
+          "url": "https://en.wikipedia.org/wiki/Nifty_Fifty"
+        },
+        {
+          "title": "The Intelligent Investor · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/intelligent-investor.html"
+        },
+        {
+          "title": "Security Analysis · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/security-analysis.html"
+        },
+        {
+          "title": "Business Adventures · ฉบับบทสรุปใน Moatrices Bookshelf (บทน้ำมันสลัด)",
+          "url": "books/business-adventures.html"
+        },
+        {
+          "title": "The Snowball · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-snowball.html"
+        },
+        {
+          "title": "The Outsiders · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-outsiders.html"
+        }
+      ],
+      "editionNote": "ข้อมูลบรรณานุกรมอ้างอิงฉบับ Common Stocks and Uncommon Profits and Other Writings ของ John Wiley & Sons ในชุด Wiley Investment Classics ปี 2003 ISBN 9780471445500 ซึ่งมีคำนำและบทนำโดย Kenneth L. Fisher และรวมงานเขียน Conservative Investors Sleep Well (1975) กับ Developing an Investment Philosophy (1980) ไว้ด้วย ต้นฉบับ Common Stocks and Uncommon Profits ตีพิมพ์ครั้งแรกปี 1958 บทความนี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices เขียนขึ้นใหม่ทั้งหมด ไม่ใช่คำแปล ไม่ได้ยกข้อความจากหนังสือ และไม่ใช่ฉบับทดแทนหนังสือ ข้อความภาษาอังกฤษที่ยกมามีเพียงประโยคสั้นจากจดหมายถึงผู้ถือหุ้นของ Warren Buffett ส่วนที่เล่าถึง Developing an Investment Philosophy อ้างอิงบทสรุปที่เผยแพร่สาธารณะตามรายการแหล่งอ้างอิง เป็นเนื้อหาเพื่อการศึกษาและไม่ใช่คำแนะนำการลงทุน ภาพประกอบปกบนหน้านี้สร้างขึ้นเองโดย Moatrices ไม่ได้ใช้ภาพปกของผู้จัดพิมพ์",
+      "proseNote": "บทความนี้เป็นบทสรุปและบทวิเคราะห์จาก Common Stocks and Uncommon Profits ไม่ใช่คำแปลหรือฉบับทดแทนหนังสือ กรุณาอ่านฉบับจริงจากผู้จัดพิมพ์",
+      "fullTitle": "Common Stocks and Uncommon Profits and Other Writings",
+      "intro": [
+        "Common Stocks and Uncommon Profits ของ Philip A. Fisher ตีพิมพ์ปี 1958 เป็นหนังสือที่เปลี่ยนคำถามของนักลงทุนจาก “หุ้นนี้ถูกไหม” ไปเป็น “บริษัทนี้จะโตต่อได้อีกนานแค่ไหน และรู้ได้อย่างไร” คำตอบของ Fisher คือการฟังคนรอบตัวบริษัท ที่เขาเรียกว่า scuttlebutt คำถามสิบห้าข้อก่อนซื้อ และวินัยที่จะแทบไม่ขายบริษัทที่ผ่านการตรวจแล้ว ในปี 1969 บัฟเฟตต์บอกว่าตัวเองเป็น Fisher 15% และในปี 2013 เขาจัดเล่มนี้ไว้รองจากเพียงสองเล่มของ Benjamin Graham",
+        "หน้านี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices จำนวน 13 บท เขียนขึ้นใหม่ด้วยสำนวนของเราเอง ไม่ใช่คำแปล บทแรกเล่าว่า Fisher เป็นใครและทำไมบัฟเฟตต์ให้ความสำคัญ แปดบทถัดมาไล่ความคิดของเล่มหลัก ตั้งแต่ scuttlebutt สิบห้าคำถาม จังหวะซื้อและขาย ไปจนถึงสิบข้อห้าม อีกสองบทสรุปงานเขียนที่รวมอยู่ในฉบับเดียวกัน แล้วปิดด้วยเส้นทางของความคิดเหล่านี้ในวิธีลงทุนของบัฟเฟตต์ และข้อควรระวังเมื่ออ่านในวันนี้"
+      ],
+      "updatedAt": "2026-12-12",
+      "shareImage": "og-common-stocks-uncommon-profits.jpg",
+      "coverWidth": 800,
+      "coverHeight": 1200,
+      "contentFile": "data/books/common-stocks-uncommon-profits.json"
     }
   ]
 }

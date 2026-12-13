@@ -61,5 +61,17 @@ class BookshelfBuildTests(unittest.TestCase):
         self.assertIn(book['recommendedBy']['name'], page)
 
 
+    def test_checklist_links_to_numbered_items(self):
+        catalog = load_catalog()
+        book = next(b for b in catalog['books'] if any(block['type'] == 'checklist' for chapter in b['chapters'] for block in chapter['blocks']))
+        page = detail(book)
+        checklist = next(block for chapter in book['chapters'] for block in chapter['blocks'] if block['type'] == 'checklist')
+        items = [item for group in checklist['groups'] for item in group['items']]
+        self.assertEqual(page.count('<span class="bs-check-num">'), len(items))
+        self.assertEqual(page.count('class="bs-check-group"'), len(checklist['groups']))
+        for item in items:
+            self.assertIn(f'href="{item["href"]}"', page)
+            self.assertIn(f'id="{item["href"].lstrip("#")}"', page)
+
 if __name__ == '__main__':
     unittest.main()
