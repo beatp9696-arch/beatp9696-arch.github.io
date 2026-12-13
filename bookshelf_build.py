@@ -40,6 +40,11 @@ def scoreboard_width(value, top):
     return max(1.5, round(100 * math.log10(value) / math.log10(top), 2))
 
 
+def scoreboard_money(value):
+    """Whole dollars stay as $6,265; dollars and cents read as $12.57 / $6.00."""
+    return f"${value:,}" if isinstance(value, int) else f"${value:,.2f}"
+
+
 def source_href(url, prefix=DETAIL_PREFIX):
     return url if url.startswith("https://") else prefix + url
 
@@ -182,7 +187,7 @@ def render_block(block, first_tendency=1):
         rows = ''.join(
             f'<li style="--bar:{scoreboard_width(item["value"], top)}%"><p class="bs-score-who"><strong lang="en">{E(item["name"])}</strong><span lang="en">{E(item["company"])} · {E(item["years"])}</span></p>'
             f'<div class="bs-score-track" aria-hidden="true"><span class="bs-score-bar"></span></div>'
-            f'<p class="bs-score-value"><strong>${item["value"]:,}</strong><span>{E(item["cagr"])} ต่อปี</span></p></li>'
+            f'<p class="bs-score-value"><strong>{scoreboard_money(item["value"])}</strong><span>{E(item["cagr"])} ต่อปี</span></p></li>'
             for item in block['items'])
         return (f'<figure class="bs-scoreboard"><figcaption><span class="bs-eyebrow">{E(block.get("eyebrow", "SCOREBOARD"))}</span><strong>{E(block["caption"])}</strong><span>{E(block.get("scaleNote", ""))}</span></figcaption>'
                 f'<div class="bs-score-axis" aria-hidden="true">{ticks}</div><ol>{rows}</ol><p class="bs-score-source">{E(block["source"])}</p></figure>')

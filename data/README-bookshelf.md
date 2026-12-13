@@ -85,6 +85,8 @@ paraphrased notes, lists, numbered psychological tendencies and talk description
 A `checklist` block (used by Common Stocks and Uncommon Profits) groups a numbered list into a
 small map: `groups[].items[]` carry `number`, `label` and `href`, and the build fails unless each
 `href` names a chapter id or a `tendency-NN` anchor that the book's numbered lists actually produce.
+A `scoreboard` block draws log-scale bars from $1 to `scaleMax`; integer `value`s render as
+whole dollars ($6,265, The Outsiders) and float values with cents ($12.57, Damn Right!).
 Chapter numbering, all contents menus and next links use the same ordered list.
 The Almanack edition includes 25 psychological tendencies and all 11 talks,
 approximately 4,969 words / 25 minutes at 200 words per minute using

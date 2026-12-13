@@ -945,6 +945,225 @@
       "coverWidth": 800,
       "coverHeight": 1200,
       "contentFile": "data/books/common-stocks-uncommon-profits.json"
+    },
+    {
+      "slug": "damn-right",
+      "title": "Damn Right!",
+      "titleThai": "ชีวิตจริงหลังเวทีของชาร์ลี มังเกอร์",
+      "searchAliases": [
+        "Damn Right! Behind the Scenes with Berkshire Hathaway Billionaire Charlie Munger",
+        "Damn Right",
+        "Janet Lowe",
+        "เจเน็ต โลว์",
+        "Charlie Munger",
+        "Charles T. Munger",
+        "Munger",
+        "ชาร์ลี มังเกอร์",
+        "ชาลี มังเกอร์",
+        "มังเกอร์",
+        "Warren Buffett",
+        "วอเร็น บัฟเฟตต์",
+        "บัฟเฟตต์",
+        "Wheeler, Munger",
+        "Blue Chip Stamps",
+        "See's Candies",
+        "Wesco",
+        "Salomon",
+        "Daily Journal",
+        "Buffalo News",
+        "Good Samaritan",
+        "People v. Belous",
+        "Berkshire Hathaway",
+        "ชีวประวัติ",
+        "biography"
+      ],
+      "author": "Janet Lowe",
+      "editor": "",
+      "year": 2000,
+      "firstPublished": 2000,
+      "edition": "ฉบับปกแข็ง · John Wiley & Sons (2000)",
+      "publisher": "John Wiley & Sons",
+      "isbn": "9780471244738",
+      "categories": [
+        "การลงทุน",
+        "ธุรกิจและคูเมือง",
+        "การตัดสินใจ"
+      ],
+      "status": "ready",
+      "featured": false,
+      "cover": "img/books/damn-right-moatrices.svg",
+      "coverAlt": "ภาพประกอบของ Moatrices สำหรับ Damn Right! พื้นสีน้ำตาลเข้มเกือบดำ กลางภาพเป็นเส้นผลตอบแทนของหุ้นส่วน Wheeler, Munger ปี 1962 ถึง 1975 สีทองไต่ขึ้นเป็นสันเขา ดิ่งลงเป็นหุบลึกในปี 1973 ถึง 1974 แล้วเด้งกลับในปี 1975 โดยมีเส้นดัชนี Dow เตี้ยราบอยู่ด้านล่าง ใต้เส้นเป็นผิวทะเลสาบที่สะท้อนภาพสันเขาเป็นริ้วคลื่นจางๆ ด้านบนเป็นชื่อหนังสือตัวอักษรสีทอง ไม่ใช่ภาพปกของผู้จัดพิมพ์",
+      "coverCaption": "ภาพประกอบสร้างขึ้นเองโดย Moatrices ไม่ใช่ภาพปกของผู้จัดพิมพ์ · เส้นกราฟคำนวณจากตารางผลตอบแทนที่บัฟเฟตต์ตีพิมพ์ในปี 1984",
+      "accent": "#2e2413",
+      "shortDescription": "บทสรุปและบทวิเคราะห์ภาษาไทย 15 บท ของชีวประวัติ Charlie Munger ที่ Warren Buffett เขียนคำนำให้ ตั้งแต่โอมาฮา สงคราม ความสูญเสีย หุ้นส่วน Wheeler, Munger ที่ทำได้ปีละ 19.8% แต่ลดลงราวครึ่งหนึ่งในสองปี See's Candies หนังสือพิมพ์บัฟฟาโล วิกฤต S&L ไปจนถึงเรื่อง Salomon และบทบาทครู",
+      "readingMinutes": 38,
+      "labels": {
+        "readCta": "อ่านบทสรุปและบทวิเคราะห์",
+        "readingMeta": "บทสรุปและบทวิเคราะห์",
+        "proseAria": "บทสรุปและบทวิเคราะห์หนังสือ",
+        "editionLabel": "บทสรุปและบทวิเคราะห์"
+      },
+      "recommendedBy": {
+        "name": "Warren Buffett",
+        "eyebrow": "คำนำโดย · FOREWORD BY",
+        "quote": "Though many would label Charlie a businessman or philanthropist, I would opt for teacher.",
+        "quoteLang": "en",
+        "sourceTitle": "คำนำของ Damn Right! (2000) ที่บัฟเฟตต์เขียนจากโอมาฮา",
+        "url": "https://catalogimages.wiley.com/images/db/pdf/R0471244732.fm.pdf",
+        "note": "บัฟเฟตต์เขียนคำนำให้เล่มนี้เอง และผู้เขียนบอกว่าความร่วมมือของเขาเปิดประตูให้การค้นคว้าทั้งเล่ม"
+      },
+      "purchaseLinks": [
+        {
+          "store": "Wiley",
+          "format": "ภาษาอังกฤษ · ปกแข็ง 2000 / ปกอ่อน 2003",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Amazon",
+          "format": "ภาษาอังกฤษ · ปกอ่อน / Kindle",
+          "url": null,
+          "affiliate": false
+        },
+        {
+          "store": "Bookshop",
+          "format": "ภาษาอังกฤษ · ปกอ่อน",
+          "url": null,
+          "affiliate": false
+        }
+      ],
+      "purchaseNote": "ฉบับภาษาอังกฤษจาก Wiley · ราคาและพื้นที่จัดส่งดูได้จากแต่ละร้าน",
+      "affiliateDisclosure": null,
+      "sourceLinks": [
+        {
+          "title": "John Wiley & Sons · ส่วนต้นของ Damn Right! (คำนำโดย Warren E. Buffett คำนำของผู้เขียน และสารบัญ)",
+          "url": "https://catalogimages.wiley.com/images/db/pdf/R0471244732.fm.pdf"
+        },
+        {
+          "title": "Columbia Business School · The Superinvestors of Graham-and-Doddsville (Warren E. Buffett, 1984)",
+          "url": "https://business.columbia.edu/insights/chazen-global-insights/superinvestors-graham-and-doddsville"
+        },
+        {
+          "title": "Wikipedia · Charlie Munger",
+          "url": "https://en.wikipedia.org/wiki/Charlie_Munger"
+        },
+        {
+          "title": "Wikipedia · Thomas Charles Munger",
+          "url": "https://en.wikipedia.org/wiki/Thomas_Charles_Munger"
+        },
+        {
+          "title": "Caltech Alumni Association · Charles T. Munger",
+          "url": "https://www.alumni.caltech.edu/charles-t-munger/"
+        },
+        {
+          "title": "Insurance Journal · ข่าวการเสียชีวิตของ Charlie Munger (28 พฤศจิกายน 2023)",
+          "url": "https://www.insurancejournal.com/news/national/2023/11/28/749826.htm"
+        },
+        {
+          "title": "Wikipedia · Munger, Tolles & Olson",
+          "url": "https://en.wikipedia.org/wiki/Munger,_Tolles_%26_Olson"
+        },
+        {
+          "title": "Commoncog · How Charlie Munger Made His First Million",
+          "url": "https://commoncog.com/c/cases/charlie-munger-first-million/"
+        },
+        {
+          "title": "CNBC ผ่าน NBC Philadelphia · Buffett reflects on his first meeting with Munger",
+          "url": "https://www.nbcphiladelphia.com/news/business/money-report/buffett-reflects-on-his-first-meeting-with-munger-im-not-going-to-find-another-guy-like-this/2864056/"
+        },
+        {
+          "title": "Wikipedia · Blue Chip Stamps",
+          "url": "https://en.wikipedia.org/wiki/Blue_Chip_Stamps"
+        },
+        {
+          "title": "Hedge Fund Alpha · Charlie Munger’s Blue Chip Stamps Annual Letters 1977–1982",
+          "url": "https://hedgefundalpha.com/investor-letters/charlie-munger-blue-chip-stamps-annual-letters-1977-1982/"
+        },
+        {
+          "title": "Wikipedia · Wesco Financial",
+          "url": "https://en.wikipedia.org/wiki/Wesco_Financial"
+        },
+        {
+          "title": "Stanford Law School · People v. Belous, 71 Cal.2d 954 (1969) คำพิพากษาฉบับเต็มพร้อมรายชื่อทนายความ",
+          "url": "https://scocal.stanford.edu/opinion/people-v-belous-22692"
+        },
+        {
+          "title": "Wikipedia · People v. Belous",
+          "url": "https://en.wikipedia.org/wiki/People_v._Belous"
+        },
+        {
+          "title": "Wikipedia · The Buffalo News",
+          "url": "https://en.wikipedia.org/wiki/The_Buffalo_News"
+        },
+        {
+          "title": "Leagle · Buffalo Courier-Express v. Buffalo Evening News, 601 F.2d 48 (2d Cir. 1979)",
+          "url": "https://www.leagle.com/decision/1979649601f2d481641"
+        },
+        {
+          "title": "GuruFocus · How Buffett and Munger Pushed the Buffalo Evening News to Success",
+          "url": "https://www.gurufocus.com/news/1359329/how-buffett-and-munger-pushed-the-buffalo-evening-news-to-success"
+        },
+        {
+          "title": "Poynter · Berkshire ขายกลุ่มหนังสือพิมพ์ให้ Lee Enterprises (มกราคม 2020)",
+          "url": "https://www.poynter.org/business-work/2020/the-end-of-a-long-romance-warren-buffett-and-his-bh-media-sell-off-their-newspaper-holdings/"
+        },
+        {
+          "title": "Wikipedia · Salomon Brothers",
+          "url": "https://en.wikipedia.org/wiki/Salomon_Brothers"
+        },
+        {
+          "title": "GuruFocus · The History of Charlie Munger and the Daily Journal",
+          "url": "https://www.gurufocus.com/news/1348302"
+        },
+        {
+          "title": "Becker's Hospital Review · Good Samaritan Hospital receives $21M gift (2018)",
+          "url": "https://www.beckershospitalreview.com/finance/good-samaritan-hospital-receives-21m-gift-from-berkshire-hathaway-chairman"
+        },
+        {
+          "title": "See's Candies · ดีลของบัฟเฟตต์ตอนที่ 1 บน Moatrices",
+          "url": "articles/buffett-deals-01-sees-candies.html"
+        },
+        {
+          "title": "The Superinvestors of Graham-and-Doddsville · สุนทรพจน์ของบัฟเฟตต์ตอนที่ 1 บน Moatrices",
+          "url": "articles/buffett-talks-01-superinvestors.html"
+        },
+        {
+          "title": "ซีรีส์สุนทรพจน์ของมังเกอร์ · 5 ตอนบน Moatrices",
+          "url": "series-munger-talks.html"
+        },
+        {
+          "title": "The Psychology of Human Misjudgment · สุนทรพจน์ของมังเกอร์ตอนที่ 3 บน Moatrices",
+          "url": "articles/munger-talks-03-misjudgment-1995.html"
+        },
+        {
+          "title": "Poor Charlie’s Almanack · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/poor-charlies-almanack.html"
+        },
+        {
+          "title": "The Snowball · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-snowball.html"
+        },
+        {
+          "title": "Common Stocks and Uncommon Profits · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/common-stocks-uncommon-profits.html"
+        },
+        {
+          "title": "The Outsiders · ฉบับบทสรุปใน Moatrices Bookshelf",
+          "url": "books/the-outsiders.html"
+        }
+      ],
+      "editionNote": "ข้อมูลบรรณานุกรมอ้างอิงฉบับปกแข็ง Damn Right! Behind the Scenes with Berkshire Hathaway Billionaire Charlie Munger ของ John Wiley & Sons ปี 2000 ISBN 9780471244738 ซึ่งมีคำนำโดย Warren E. Buffett มี 21 บทและภาคผนวกสี่ส่วน ต่อมามีฉบับปกอ่อนในปี 2003 บทความนี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices เขียนขึ้นใหม่ทั้งหมด ไม่ใช่คำแปล ไม่ได้ยกข้อความจากหนังสือ และไม่ใช่ฉบับทดแทนหนังสือ ข้อความภาษาอังกฤษที่ยกมามีเพียงประโยคสั้นจากคำนำของบัฟเฟตต์ ตัวเลขผลตอบแทนอ้างอิงตารางในเรียงความ The Superinvestors of Graham-and-Doddsville ปี 1984 และข้อเท็จจริงอื่นตรวจกับแหล่งที่ระบุไว้ รายละเอียดที่ตรวจจากแหล่งเปิดไม่ได้ถูกตัดออก เป็นเนื้อหาเพื่อการศึกษาและไม่ใช่คำแนะนำการลงทุน ภาพประกอบปกบนหน้านี้สร้างขึ้นเองโดย Moatrices ไม่ได้ใช้ภาพปกของผู้จัดพิมพ์",
+      "proseNote": "บทความนี้เป็นบทสรุปและบทวิเคราะห์จาก Damn Right! ไม่ใช่คำแปลหรือฉบับทดแทนหนังสือ กรุณาอ่านฉบับจริงจากผู้จัดพิมพ์",
+      "fullTitle": "Damn Right! Behind the Scenes with Berkshire Hathaway Billionaire Charlie Munger",
+      "intro": [
+        "Damn Right! ของ Janet Lowe ตีพิมพ์ปี 2000 เป็นชีวประวัติของ Charlie Munger ที่เขียนขึ้นด้วยความร่วมมือของตัวเขา ครอบครัว และ Warren Buffett ซึ่งเขียนคำนำให้เอง เล่มนี้พาไปหลังเวทีของชายที่ผู้ถือหุ้น Berkshire รู้จักจากคำว่าไม่มีอะไรจะเพิ่ม ตั้งแต่ร้านขายของชำของตระกูลบัฟเฟตต์ที่โอมาฮา ปีที่ชีวิตเกือบพัง หุ้นส่วนลงทุนที่ทำได้ปีละ 19.8% แต่ลดลงราวครึ่งหนึ่งในสองปี ไปจนถึง See's Candies หนังสือพิมพ์บัฟฟาโล วิกฤต S&L และคืนวิกฤตของ Salomon",
+        "หน้านี้เป็นบทสรุปและบทวิเคราะห์ภาษาไทยของ Moatrices จำนวน 15 บท เขียนขึ้นใหม่ด้วยสำนวนของเราเอง ไม่ใช่คำแปล บทแรกเล่าว่าหนังสือเกิดขึ้นได้อย่างไรและบัฟเฟตต์เขียนอะไรไว้ในคำนำ สิบสามบทถัดมาไล่ชีวิตและธุรกิจของมังเกอร์ตามโครงของหนังสือ โดยแต่ละบทมีข้อสังเกตว่านักลงทุนหยิบอะไรไปใช้ได้ แล้วปิดด้วยชีวิตหลังหนังสือ ข้อควรระวังเมื่ออ่าน และมังเกอร์ในสิบบรรทัด"
+      ],
+      "updatedAt": "2026-12-13",
+      "shareImage": "og-damn-right.jpg",
+      "coverWidth": 800,
+      "coverHeight": 1200,
+      "contentFile": "data/books/damn-right.json"
     }
   ]
 }

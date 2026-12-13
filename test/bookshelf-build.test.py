@@ -48,6 +48,16 @@ class BookshelfBuildTests(unittest.TestCase):
         anchors = [part.split('"')[0] for part in page.split('id="tendency-')[1:]]
         self.assertEqual(len(anchors), len(set(anchors)), 'tendency anchors must stay unique across lists')
 
+    def test_scoreboard_values_with_cents(self):
+        catalog = load_catalog()
+        book = next(b for b in catalog['books'] if any(block['type'] == 'scoreboard' and any(isinstance(item['value'], float) for item in block['items']) for chapter in b['chapters'] for block in chapter['blocks']))
+        page = detail(book)
+        board = next(block for chapter in book['chapters'] for block in chapter['blocks'] if block['type'] == 'scoreboard')
+        for item in board['items']:
+            shown = f'${item["value"]:,}' if isinstance(item['value'], int) else f'${item["value"]:,.2f}'
+            self.assertIn(f'<strong>{shown}</strong>', page)
+        self.assertNotRegex(page, r'<strong>\$\d+\.\d</strong>', 'a dollar value must not render with one decimal')
+
     def test_timeline_links_and_chip_name(self):
         catalog = load_catalog()
         book = next(b for b in catalog['books'] if any(block['type'] == 'timeline' for chapter in b['chapters'] for block in chapter['blocks']))
